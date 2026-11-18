@@ -1,0 +1,464 @@
+<title>Photos and Videos in Business Posts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  /* Layout: one reading column; numbered steps pair instructions with an annotated screenshot, then a best-practice field guide in a two-column grid. */
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #17202e;
+    --muted: #556173;
+    --line: #dde2ea;
+    --accent: #1f5fbf;
+    --accent-soft: #e6eefb;
+    --mark: #f2a516;
+    --good: #1d7a4c;
+    --good-soft: #e3f4ea;
+    --warn: #a4400f;
+    --warn-soft: #fbece3;
+    --shot-frame: #0f141c;
+    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10151d; --surface: #171e29; --ink: #e8edf4; --muted: #9eabbd; --line: #2a3442;
+      --accent: #7fb0ff; --accent-soft: #1b2b45; --mark: #ffbe3d;
+      --good: #6fd3a0; --good-soft: #15302a; --warn: #ffa77a; --warn-soft: #3a2219;
+      --shot-frame: #05070a; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10151d; --surface: #171e29; --ink: #e8edf4; --muted: #9eabbd; --line: #2a3442;
+    --accent: #7fb0ff; --accent-soft: #1b2b45; --mark: #ffbe3d;
+    --good: #6fd3a0; --good-soft: #15302a; --warn: #ffa77a; --warn-soft: #3a2219;
+    --shot-frame: #05070a; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 48px 80px;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; display: grid; gap: 56px; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw, 2.9rem); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.5rem, 3.4vw, 1.95rem); letter-spacing: -0.01em; }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500;
+  }
+  .ui {
+    font-weight: 600; white-space: nowrap;
+    background: var(--accent-soft); color: var(--accent);
+    padding: 1px 7px; border-radius: 5px;
+  }
+
+  /* Header */
+  header { display: grid; gap: 16px; }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 62ch; }
+  .note {
+    font-size: 0.95rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 14px; max-width: 62ch;
+  }
+  .path {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.95rem; margin-top: 4px;
+  }
+  .path span:not(.arr) { background: var(--surface); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+  .path .arr { color: var(--muted); }
+
+  /* Steps */
+  section { display: grid; gap: 20px; }
+  .section-head { display: grid; gap: 8px; }
+  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; counter-reset: step; }
+  ol.steps > li { counter-increment: step; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; }
+  ol.steps > li::before {
+    content: counter(step);
+    grid-row: 1 / span 3;
+    width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--ink); color: var(--bg);
+    font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+  }
+  .step-body { display: grid; gap: 12px; min-width: 0; }
+  .step-body ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+
+  figure { margin: 4px 0 0; display: grid; gap: 8px; }
+  .shot {
+    position: relative; border-radius: 12px; overflow: hidden;
+    background: var(--shot-frame); border: 1px solid var(--line);
+    max-width: 100%;
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+  .hl {
+    position: absolute; border: 3px solid var(--mark); border-radius: 10px;
+    box-shadow: 0 0 0 4px rgba(242, 165, 22, 0.25);
+    pointer-events: none;
+  }
+  .hl b {
+    position: absolute; top: -13px; right: -13px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--mark); color: #17202e;
+    display: grid; place-items: center;
+    font-family: var(--font-display); font-size: 0.85rem;
+  }
+  figcaption { font-size: 0.88rem; color: var(--muted); }
+
+  .callout {
+    border-radius: 10px; padding: 14px 16px; font-size: 0.96rem;
+    background: var(--accent-soft); color: var(--ink);
+    display: grid; gap: 4px;
+  }
+  .callout strong { color: var(--accent); }
+
+  /* Specs table */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  td { font-variant-numeric: tabular-nums; }
+
+  /* Best practices */
+  .practices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .practice {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 20px; display: grid; gap: 8px; align-content: start;
+  }
+  .practice p { font-size: 0.96rem; color: var(--muted); }
+  .practice .ex {
+    font-size: 0.9rem; color: var(--ink); background: var(--bg); border-radius: 8px; padding: 10px 12px;
+  }
+  .practice .ex em { font-style: normal; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+
+  .ideas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ideas span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 0.93rem; }
+
+  .dodont { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .dodont > div { border-radius: 12px; padding: 18px 20px; display: grid; gap: 10px; align-content: start; }
+  .do { background: var(--good-soft); }
+  .dont { background: var(--warn-soft); }
+  .do h3 { color: var(--good); }
+  .dont h3 { color: var(--warn); }
+  .dodont ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: 0.96rem; }
+
+  .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .checklist li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .checklist li:last-child { border-bottom: 0; }
+  .checklist input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+  .checklist label { cursor: pointer; }
+
+  dl.trouble { margin: 0; display: grid; gap: 14px; }
+  dl.trouble dt { font-weight: 700; }
+  dl.trouble dd { margin: 2px 0 0; color: var(--muted); font-size: 0.96rem; }
+
+  footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; padding-block: 28px 56px; }
+    .wrap { gap: 44px; }
+    .practices, .dodont { grid-template-columns: minmax(0, 1fr); }
+    ol.steps > li { grid-template-columns: minmax(0, 1fr); }
+    ol.steps > li::before { grid-row: auto; width: 34px; height: 34px; font-size: 1rem; }
+    .hl b { width: 22px; height: 22px; top: -11px; right: -11px; font-size: 0.75rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hl { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(242, 165, 22, 0.08); } }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Google Business Profile guide</span>
+    <h1>How to add photos and videos to a Google Business post</h1>
+    <p class="lede">A step by step walkthrough for attaching images and video to a post on your Google Business Profile, plus the posting habits that help local businesses get found and get calls.</p>
+    <p class="note">Google My Business is now called <strong>Google Business Profile</strong>. You manage it right from Google Search or Google Maps, so there is no separate dashboard to log into.</p>
+    <div class="path" aria-label="Click path">
+      <span>Posts</span><span class="arr" aria-hidden="true">→</span>
+      <span>Add post</span><span class="arr" aria-hidden="true">→</span>
+      <span>Select images and videos</span><span class="arr" aria-hidden="true">→</span>
+      <span>Post</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="steps-title">
+    <div class="section-head">
+      <span class="eyebrow">Part 1</span>
+      <h2 id="steps-title">Add media to a post, step by step</h2>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <h3>Open your Business Profile on Google</h3>
+        <div class="step-body">
+          <p>Sign in to the Google account that manages your business. Then go to Google.com and search for your exact business name, or search <strong>my business</strong>. Your management panel, titled <span class="ui">Your business on Google</span>, appears at the top of the results.</p>
+          <p>You can do the same thing from the Google Maps app on your phone: tap your profile picture, then <strong>Your Business Profile</strong>.</p>
+        </div>
+      </li>
+
+      <li>
+        <h3>Click <span class="ui">Posts</span></h3>
+        <div class="step-body">
+          <p>In the row of tools across the panel, click <strong>Posts</strong>. It sits between Photos and Performance.</p>
+          <figure>
+            <div class="shot">
+              <img src="images/step1-posts-button.png" width="824" height="382" alt="The Your business on Google panel with a row of tools: Edit profile, Read reviews, Photos, Posts, Performance and Advertise. Posts is highlighted.">
+              <div class="hl" style="left:42.5%; top:24%; width:16.5%; height:22%;"><b>2</b></div>
+            </div>
+            <figcaption>The Posts button in the Your business on Google panel.</figcaption>
+          </figure>
+        </div>
+      </li>
+
+      <li>
+        <h3>Click <span class="ui">+ Add post</span></h3>
+        <div class="step-body">
+          <p>The <strong>Your posts</strong> panel opens with a list of everything you have published. Click the blue <strong>+ Add post</strong> button in the top right corner.</p>
+          <figure>
+            <div class="shot">
+              <img src="images/step2-add-post.png" width="948" height="219" alt="The Your posts panel showing the heading All posts, View or make changes, and a blue Add post button on the right, which is highlighted.">
+              <div class="hl" style="left:71.8%; top:52%; width:18.2%; height:28%;"><b>3</b></div>
+            </div>
+            <figcaption>The Add post button on the Your posts panel.</figcaption>
+          </figure>
+        </div>
+      </li>
+
+      <li>
+        <h3>Pick a post type</h3>
+        <div class="step-body">
+          <p>At the top of the <strong>Add post</strong> window, choose one of three types. You can add photos and videos to any of them.</p>
+          <ul>
+            <li><strong>Update</strong> for news, new products, recent jobs, tips and announcements. This is the default.</li>
+            <li><strong>Offer</strong> for sales and promotions. Adds a title, start and end dates, and optional coupon code and terms.</li>
+            <li><strong>Event</strong> for workshops, open houses, tastings and anything with a date and time.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li>
+        <h3>Add your photos or videos</h3>
+        <div class="step-body">
+          <p>On the right side of the window is the media box. You have two ways to add files:</p>
+          <ul>
+            <li><strong>Drag and drop:</strong> drag image or video files from a folder on your computer and drop them onto the box that says <em>Drag images and videos here</em>.</li>
+            <li><strong>Browse:</strong> click <strong>Select images and videos</strong>, pick the files from your computer (or phone gallery), and click <strong>Open</strong>.</li>
+          </ul>
+          <figure>
+            <div class="shot">
+              <img src="images/step3-add-post-dialog.png" width="953" height="772" alt="The Add post window. Across the top are Update, Offer and Event buttons. On the left is a Description box with a 1,500 character limit and a Schedule this post toggle. On the right is a box reading Drag images and videos here, or Select images and videos, which is highlighted. At the bottom is an Add more details section with a Button option, and a Post button.">
+              <div class="hl" style="left:50.4%; top:24.8%; width:42.6%; height:34.4%;"><b>5</b></div>
+            </div>
+            <figcaption>The Add post window. Drop files into the highlighted box or click Select images and videos.</figcaption>
+          </figure>
+          <p>Wait for each file to finish uploading. A thumbnail appears in the box when it is ready. Hover over a thumbnail to remove it if you picked the wrong one. Videos can take a minute or two to process.</p>
+          <div class="callout">
+            <strong>Tip: plan for the crop</strong>
+            <span>Google displays post images in a landscape 4:3 frame and may crop the edges. Keep the important part of the photo (your product, your storefront sign, a face) near the center.</span>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <h3>Write the description</h3>
+        <div class="step-body">
+          <p>Click into the <strong>Description</strong> box and write your post. You have up to 1,500 characters, but only the first line or two show before a customer taps <em>More</em>, so put the key message first. See Part 2 for what to write.</p>
+        </div>
+      </li>
+
+      <li>
+        <h3>Add a button and optional schedule</h3>
+        <div class="step-body">
+          <p>Under <strong>Add more details</strong>, click <span class="ui">+ Button</span> and choose an action such as <strong>Book</strong>, <strong>Order online</strong>, <strong>Buy</strong>, <strong>Learn more</strong>, <strong>Sign up</strong> or <strong>Call now</strong>. Paste the web page the button should open (Call now uses your profile phone number).</p>
+          <p>To publish later, turn on <strong>Schedule this post</strong> and pick a date and time. This is a good way to load up a week or a month of posts in one sitting.</p>
+        </div>
+      </li>
+
+      <li>
+        <h3>Click <span class="ui">Post</span></h3>
+        <div class="step-body">
+          <p>Click the <strong>Post</strong> button in the bottom right corner. Google reviews every post before it goes live, which usually takes a few minutes but can take longer. Open <strong>Posts</strong> again any time to check whether it is live, pending or rejected, and use the three dot menu on a post to edit or delete it.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="specs-title">
+    <div class="section-head">
+      <span class="eyebrow">Reference</span>
+      <h2 id="specs-title">Photo and video requirements</h2>
+      <p>If an upload fails, the file almost always breaks one of these rules. Google changes its limits from time to time, so check Google's help page if something here does not match what you see.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col">Photos</th><th scope="col">Videos</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>File type</td><td>JPG or PNG</td><td>Common formats such as MP4 and MOV</td></tr>
+          <tr><td>File size</td><td>10 KB to 5 MB</td><td>Up to 75 MB</td></tr>
+          <tr><td>Resolution</td><td>At least 400 × 300 px. Aim for 1200 × 900 px</td><td>720p or higher</td></tr>
+          <tr><td>Shape</td><td>Landscape, 4:3</td><td>Landscape or square works best</td></tr>
+          <tr><td>Length</td><td>Not applicable</td><td>Up to 30 seconds</td></tr>
+          <tr><td>Quality</td><td>In focus, well lit, little or no filtering</td><td>Steady, clear audio or captions</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="bp-title">
+    <div class="section-head">
+      <span class="eyebrow">Part 2</span>
+      <h2 id="bp-title">Best practices for local businesses</h2>
+      <p>Posts show up on your profile in Google Search and Maps, right where nearby customers are deciding who to call. These habits make them work harder.</p>
+    </div>
+
+    <div class="practices">
+      <div class="practice">
+        <h3>Post every week</h3>
+        <p>A steady stream of fresh posts tells customers (and Google) that you are open and active. One or two posts a week is a realistic target. Use the schedule toggle to batch them.</p>
+      </div>
+      <div class="practice">
+        <h3>Use real photos, never stock</h3>
+        <p>Show your actual storefront, team, products and finished work. Customers trust real photos, and Google can reject generic stock images. A recent phone photo beats a polished stock shot.</p>
+      </div>
+      <div class="practice">
+        <h3>Lead with the point</h3>
+        <p>Only the first line or so shows in the preview. Open with the offer, the news or the benefit, then add detail.</p>
+        <p class="ex"><em>Example</em>This week only: 20% off brake pads and rotors at our Elm Street shop.</p>
+      </div>
+      <div class="practice">
+        <h3>Mention where you are</h3>
+        <p>Name your town, neighborhood or service area and the service itself, the way a customer would search for it. Keep it natural, one or two mentions, not a list of keywords.</p>
+        <p class="ex"><em>Example</em>Just finished a full kitchen remodel in Riverside. Here is the before and after.</p>
+      </div>
+      <div class="practice">
+        <h3>Always add a button</h3>
+        <p>Every post should give people a next step: Call now, Book, Order online or Learn more. Point Learn more at the specific page for that offer or service, not just your home page.</p>
+      </div>
+      <div class="practice">
+        <h3>Keep video short and silent friendly</h3>
+        <p>Show the most interesting moment in the first 3 seconds and keep it under 30 seconds. Many people watch without sound, so let the picture tell the story or add on screen captions.</p>
+      </div>
+      <div class="practice">
+        <h3>Use Offers and Events properly</h3>
+        <p>Use the Offer type for deals so customers see the dates and terms clearly, and the Event type for anything with a date. Both disappear on their own when the end date passes, which keeps your profile tidy.</p>
+      </div>
+      <div class="practice">
+        <h3>Check what works</h3>
+        <p>Open <strong>Performance</strong> in your Business Profile to see views, calls, direction requests and website clicks. Post more of whatever drives action. Adding UTM tags to button links lets you track post traffic in Google Analytics.</p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h3>Post ideas that work for local businesses</h3>
+    </div>
+    <div class="ideas">
+      <span>Before and after photos of a job</span>
+      <span>New product or menu item</span>
+      <span>Meet the team or the owner</span>
+      <span>Behind the scenes</span>
+      <span>Seasonal specials and holiday hours</span>
+      <span>Customer spotlight (with permission)</span>
+      <span>Answers to common questions</span>
+      <span>Local events you sponsor or attend</span>
+      <span>Quick how to tip from your trade</span>
+      <span>Awards, milestones and anniversaries</span>
+    </div>
+
+    <div class="dodont">
+      <div class="do">
+        <h3>Do</h3>
+        <ul>
+          <li>Use bright, sharp, uncluttered photos</li>
+          <li>Keep text on images minimal</li>
+          <li>Match the photo to the post topic</li>
+          <li>Proofread before you click Post</li>
+          <li>Update your hours alongside holiday posts</li>
+        </ul>
+      </div>
+      <div class="dont">
+        <h3>Don't</h3>
+        <ul>
+          <li>Put a phone number in the description (use the Call now button instead; posts with phone numbers are often rejected)</li>
+          <li>Use blurry, dark or heavily filtered images</li>
+          <li>Post a logo or flyer as the only image</li>
+          <li>Make claims or offers you cannot honor</li>
+          <li>Copy and paste the same post over and over</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="check-title">
+    <div class="section-head">
+      <span class="eyebrow">Before you click Post</span>
+      <h2 id="check-title">Quick checklist</h2>
+    </div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c1"><label for="c1">The right post type is selected (Update, Offer or Event)</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">At least one real, clear photo or a short video is attached</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">The main subject is centered so the 4:3 crop does not cut it off</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">The first sentence states the key message</label></li>
+      <li><input type="checkbox" id="c5"><label for="c5">Your town or neighborhood and the service are mentioned once</label></li>
+      <li><input type="checkbox" id="c6"><label for="c6">A button is added and its link opens the right page</label></li>
+      <li><input type="checkbox" id="c7"><label for="c7">No phone number in the description</label></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="trouble-title">
+    <div class="section-head">
+      <span class="eyebrow">Troubleshooting</span>
+      <h2 id="trouble-title">If something goes wrong</h2>
+    </div>
+    <dl class="trouble">
+      <div>
+        <dt>The upload fails or the file will not attach</dt>
+        <dd>Check the size and format in the table above. Large phone videos are the usual culprit; trim them to 30 seconds or less, or export at 1080p instead of 4K.</dd>
+      </div>
+      <div>
+        <dt>The post says Rejected or Not approved</dt>
+        <dd>Look for a phone number, a link shortener, a stock or text heavy image, or wording that could read as misleading. Edit the post and submit it again.</dd>
+      </div>
+      <div>
+        <dt>The post is stuck on Pending</dt>
+        <dd>Reviews can take up to a day or two. If it stays pending longer, delete it and post again.</dd>
+      </div>
+      <div>
+        <dt>I do not see the Posts button</dt>
+        <dd>Make sure you are signed in with an account that is an owner or manager of the profile, and that the profile is verified. Unverified profiles cannot publish posts.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <footer>Screenshots show Google Business Profile in dark mode, managed from Google Search. Labels and button positions may shift slightly as Google updates the interface.</footer>
+</div>
+
+<script>
+  (function () {
+    var KEY = "gbp-post-checklist";
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
+    document.querySelectorAll(".checklist input").forEach(function (box) {
+      if (saved[box.id]) box.checked = true;
+      box.addEventListener("change", function () {
+        saved[box.id] = box.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      });
+    });
+  })();
+</script>
