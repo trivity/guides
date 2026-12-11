@@ -1,0 +1,54 @@
+
+GHL SUB-ACCOUNT TRANSFER GUIDE
+RELATIONSHIP NUMBER 0-058-876
+CLIENT HANDOFF
+5 MINUTES
+Transferring Sub-Accounts to Our Agency
+
+This guide walks the sending agency through moving one or more sub-accounts out of their HighLevel agency and into ours. The whole process happens inside the sending agency's account and takes about five minutes; we accept the request on our end once it lands.
+
+OUR RECEIVING AGENCY RELATIONSHIP NUMBER
+0-058-876
+Enter this exactly, hyphens included, in the Receiving Agency's Relationship Number field in the final step. A wrong number sends the request to the wrong agency.
+Before you start
+You must be logged in at the account owner — admin permissions alone are not enough, and not inside a single sub-account.
+Choose Transfer to an Existing Agency, not "Eject to a New Agency". Ejecting creates a brand-new agency instead of moving the account to us.
+All sub-account assets and users move with the transfer. Some items don't carry over — read HighLevel's Sub-Account Transfer Guidelines linked in the confirmation dialog.
+Nothing moves until we accept the request on our side, so it's safe to submit and confirm with us afterwards.
+The steps
+
+Screens shown in the order you'll see them.
+
+1
+Open Sub-Account Transfers
+
+From the agency dashboard go to Sub-Accounts. At the top right, click the three-dot menu beside the blue "Create Sub-Account" button, then choose Sub-Account Transfers.
+
+2
+Start a bulk transfer
+
+On the Sub-Account Transfers page, click Bulk Transfer Sub Accounts at the top right. The Received, Sent and Eject tabs below are where you'll track requests afterwards.
+
+3
+Choose "Transfer to an Existing Agency"
+
+Two options appear. Pick the left one — Transfer to an Existing Agency — and click Select. All sub-account assets and users transfer with it. Do not choose "Eject to a New Agency".
+
+4
+Select the sub-accounts
+
+Tick the checkbox next to every sub-account you're handing over — use the search box to find them by name. The count you select is echoed back in the confirmation dialog, so check it matches what we agreed before continuing.
+
+5
+Consent, enter our number, request the transfer
+
+In the confirmation dialog, verify the number of selected sub-accounts in the title, then:
+
+Open the Sub-Account Transfer Guidelines link and tick "I have read and understood…".
+In Receiving Agency's Relationship Number, enter 0-058-876.
+Click the red Request Transfer button.
+After you submit
+
+The request appears under the Sent tab on the Sub-Account Transfers page with a pending status. On our side it shows under Received, and we accept it — at that moment the sub-accounts, their assets and their users move into our agency. Let us know once you've submitted so we can approve it the same day.
+
+If the request fails or nothing appears: the most common cause is a mistyped relationship number. Re-check it reads 0-058-876, confirm you're at the agency level, and try again — then contact us and we'll troubleshoot together.

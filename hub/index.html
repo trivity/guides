@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Client Guides</title>
+<meta name="description" content="Step by step guides for giving us access and setting up your accounts.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  :root {
+    --bg: #f6f7f9; --surface: #ffffff; --side: #eef1f5; --ink: #17202e; --muted: #556173;
+    --line: #dde2ea; --accent: #1f5fbf; --accent-soft: #e6eefb; --mark: #f2a516;
+    --good: #1d7a4c; --hover: #e3e8ef; --hit: #fff1c9;
+    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --top: 64px; --sidew: 290px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10151d; --surface: #171e29; --side: #131922; --ink: #e8edf4; --muted: #9eabbd;
+      --line: #2a3442; --accent: #7fb0ff; --accent-soft: #1b2b45; --mark: #ffbe3d;
+      --good: #6fd3a0; --hover: #1e2633; --hit: #4a3a12; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10151d; --surface: #171e29; --side: #131922; --ink: #e8edf4; --muted: #9eabbd;
+    --line: #2a3442; --accent: #7fb0ff; --accent-soft: #1b2b45; --mark: #ffbe3d;
+    --good: #6fd3a0; --hover: #1e2633; --hit: #4a3a12; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+
+  /* Top bar */
+  .top {
+    position: fixed; inset: 0 0 auto 0; height: var(--top); z-index: 30;
+    display: flex; align-items: center; gap: 16px; padding: 0 16px;
+    background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; width: calc(var(--sidew) - 32px); }
+  .logo { width: 32px; height: 32px; border-radius: 9px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; }
+  .brand b { font-family: var(--font-display); font-size: 1.1rem; }
+  .menu-btn { display: none; flex: none; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; }
+  .search { position: relative; flex: 1; max-width: 620px; }
+  .search input {
+    width: 100%; height: 42px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); font: inherit; padding: 0 70px 0 42px;
+  }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: var(--surface); }
+  .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  .search kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; background: var(--surface); }
+  .search input:not(:placeholder-shown) ~ kbd { display: none; }
+  .results {
+    position: absolute; top: calc(100% + 8px); left: 0; right: 0; max-height: min(70vh, 520px); overflow: auto;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.18);
+    padding: 6px; display: none;
+  }
+  .results.open { display: block; }
+  .result { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 10px 12px; border-radius: 10px; cursor: pointer; }
+  .result[aria-selected="true"], .result:hover { background: var(--hover); }
+  .result .cat { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .result .t { font-weight: 700; display: block; }
+  .result .s { font-size: 0.9rem; color: var(--muted); display: block; }
+  .results mark { background: var(--hit); color: inherit; border-radius: 3px; padding: 0 1px; }
+  .empty { padding: 14px; color: var(--muted); }
+
+  /* Sidebar */
+  .side {
+    position: fixed; top: var(--top); bottom: 0; left: 0; width: var(--sidew); z-index: 20;
+    background: var(--side); border-right: 1px solid var(--line); overflow-y: auto; padding: 18px 12px 40px;
+  }
+  .side .home { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; text-decoration: none; font-weight: 600; margin-bottom: 8px; }
+  .group { margin-top: 14px; }
+  .group h2 {
+    margin: 0 0 4px; padding: 0 12px; display: flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .group ul { list-style: none; margin: 0; padding: 0; }
+  .side a.link { display: block; padding: 8px 12px; border-radius: 10px; text-decoration: none; font-size: 0.95rem; }
+  .side a.link:hover, .side .home:hover { background: var(--hover); }
+  .side a.link[aria-current="page"], .side .home[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .soon { padding: 6px 12px; font-size: 0.88rem; color: var(--muted); font-style: italic; }
+  .scrim { display: none; }
+
+  /* Main */
+  main { position: fixed; top: var(--top); left: var(--sidew); right: 0; bottom: 0; display: flex; flex-direction: column; }
+  .home-view { overflow-y: auto; padding: 40px 16px 80px; }
+  .home-inner { max-width: 980px; margin: 0 auto; display: grid; gap: 36px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--font-display); font-size: clamp(1.9rem, 4.5vw, 2.6rem); line-height: 1.1; letter-spacing: -0.02em; margin: 6px 0 10px; text-wrap: balance; }
+  .lede { color: var(--muted); font-size: 1.1rem; max-width: 60ch; margin: 0; }
+  .cat-block h3 { font-family: var(--font-display); font-size: 1.25rem; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .card {
+    position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 18px 14px; display: grid; gap: 8px; align-content: start; text-decoration: none;
+    transition: border-color .15s, transform .15s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .card .t { font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+  .card .d { color: var(--muted); font-size: 0.93rem; }
+  .card .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 0.85rem; color: var(--muted); }
+
+  .guide-bar {
+    flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+    background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .crumb { flex: 1; min-width: 0; }
+  .crumb .c { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .crumb .t { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btn {
+    flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
+    border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer;
+    font-weight: 600; font-size: 0.92rem; text-decoration: none; white-space: nowrap;
+  }
+  .btn:hover { background: var(--hover); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  :root[data-theme="dark"] .btn.primary { color: #10151d; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #10151d; } }
+  .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
+  .btn.primary.done { background: var(--good); border-color: var(--good); }
+  .btn.small { height: 32px; padding: 0 10px; font-size: 0.82rem; position: relative; z-index: 2; }
+  .frame { flex: 1; width: 100%; border: 0; background: var(--bg); }
+  [hidden] { display: none !important; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; z-index: 50;
+    background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+    transition: opacity .2s, transform .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 900px) {
+    :root { --sidew: 0px; }
+    .menu-btn { display: grid; place-items: center; }
+    .brand { width: auto; }
+    .brand b { display: none; }
+    .side { width: min(300px, 86vw); transform: translateX(-100%); transition: transform .2s; box-shadow: 0 0 40px rgba(0,0,0,.25); }
+    body.nav-open .side { transform: none; }
+    body.nav-open .scrim { display: block; position: fixed; inset: var(--top) 0 0 0; background: rgba(0,0,0,.35); z-index: 15; }
+    .search kbd { display: none; }
+    .search input { padding-right: 14px; }
+    .guide-bar .label-long { display: none; }
+  }
+  @media (max-width: 520px) {
+    .top { gap: 10px; padding: 0 12px; }
+    .logo { display: none; }
+    .guide-bar { padding: 8px 12px; gap: 8px; }
+    .guide-bar .open-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" type="button" aria-label="Show guide list" aria-controls="side" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="brand" href="/" data-nav="">
+    <span class="logo" aria-hidden="true">G</span><b>Client Guides</b>
+  </a>
+  <div class="search" role="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search guides, e.g. GoDaddy, owner access, area code" autocomplete="off" aria-label="Search guides" aria-controls="results" aria-expanded="false" role="combobox">
+    <kbd>/</kbd>
+    <div class="results" id="results" role="listbox" aria-label="Search results"></div>
+  </div>
+</header>
+
+<nav class="side" id="side" aria-label="All guides"></nav>
+<div class="scrim"></div>
+
+<main>
+  <div class="home-view" id="home"></div>
+  <div class="guide-bar" id="bar" hidden>
+    <div class="crumb"><span class="c" id="bar-cat"></span><span class="t" id="bar-title"></span></div>
+    <a class="btn open-btn" id="bar-open" target="_blank" rel="noopener" title="Open this guide on its own">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      <span class="label-long">Open full page</span>
+    </a>
+    <button class="btn primary" id="bar-copy" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+      <span>Copy link</span>
+    </button>
+  </div>
+  <iframe class="frame" id="frame" title="Guide" hidden></iframe>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/guides.js"></script>
+<script>
+(function () {
+  var DB = window.GUIDE_DB;
+  var cats = {}; DB.categories.forEach(function (c) { cats[c.id] = c; });
+  var bySlug = {}; DB.guides.forEach(function (g) { bySlug[g.slug] = g; });
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var linkFor = function (slug) { return location.origin + "/" + slug; };
+
+  /* Sidebar */
+  var side = '<a class="home" href="/" data-nav="">' +
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>All guides</a>';
+  DB.categories.forEach(function (c) {
+    var list = DB.guides.filter(function (g) { return g.category === c.id; });
+    side += '<div class="group"><h2><span class="dot" style="background:' + c.color + '"></span>' + esc(c.name) + '</h2><ul>';
+    if (!list.length) side += '<li class="soon">Coming soon</li>';
+    list.forEach(function (g) {
+      side += '<li><a class="link" href="/' + g.slug + '" data-nav="' + g.slug + '">' + esc(g.title) + '</a></li>';
+    });
+    side += '</ul></div>';
+  });
+  $("side").innerHTML = side;
+
+  /* Home */
+  var home = '<div class="home-inner"><div><span class="eyebrow">Guide library</span>' +
+    '<h1>Client guides</h1><p class="lede">Short, step by step walkthroughs for giving us access and setting up your accounts. Search above or pick a guide. Every guide has a Copy link button so you can send it straight to someone.</p></div>';
+  DB.categories.forEach(function (c) {
+    var list = DB.guides.filter(function (g) { return g.category === c.id; });
+    if (!list.length) return;
+    home += '<section class="cat-block"><h3><span class="dot" style="background:' + c.color + '"></span>' + esc(c.name) + '</h3><div class="cards">';
+    list.forEach(function (g) {
+      home += '<a class="card" href="/' + g.slug + '" data-nav="' + g.slug + '"><span class="t">' + esc(g.title) + '</span>' +
+        '<span class="d">' + esc(g.description) + '</span>' +
+        '<span class="foot"><span>About ' + g.minutes + ' min</span>' +
+        '<button class="btn small" type="button" data-copy="' + g.slug + '">Copy link</button></span></a>';
+    });
+    home += '</div></section>';
+  });
+  $("home").innerHTML = home + '</div>';
+
+  /* Routing */
+  function current() {
+    var p = location.pathname.replace(/^\/+|\/+$/g, "");
+    if (!p) { var q = new URLSearchParams(location.search).get("g"); if (q) p = q; }
+    return bySlug[p] ? p : "";
+  }
+  function render() {
+    var slug = current(), g = bySlug[slug];
+    document.querySelectorAll("[data-nav]").forEach(function (a) {
+      if (a.classList.contains("card")) return;
+      if (a.getAttribute("data-nav") === slug && !a.classList.contains("brand")) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    $("home").hidden = !!g; $("bar").hidden = !g; $("frame").hidden = !g;
+    if (g) {
+      $("bar-cat").textContent = cats[g.category].name;
+      $("bar-title").textContent = g.title;
+      $("bar-open").href = "/g/" + g.slug + "/";
+      $("bar-copy").setAttribute("data-copy", g.slug);
+      var src = "/g/" + g.slug + "/";
+      if ($("frame").getAttribute("src") !== src) $("frame").setAttribute("src", src);
+      $("frame").title = g.title;
+      document.title = g.title + " | Client Guides";
+    } else {
+      $("frame").removeAttribute("src");
+      document.title = "Client Guides";
+    }
+    document.body.classList.remove("nav-open");
+    document.querySelector(".menu-btn").setAttribute("aria-expanded", "false");
+  }
+  function go(slug) {
+    var url = slug ? "/" + slug : "/";
+    if (location.pathname !== url) history.pushState({}, "", url);
+    render();
+  }
+  document.addEventListener("click", function (e) {
+    var copy = e.target.closest("[data-copy]");
+    if (copy) { e.preventDefault(); e.stopPropagation(); copyLink(copy.getAttribute("data-copy"), copy); return; }
+    var a = e.target.closest("a[data-nav]");
+    if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); go(a.getAttribute("data-nav")); closeResults(); }
+  });
+  window.addEventListener("popstate", render);
+
+  /* Copy link */
+  var toastTimer;
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  }
+  function copyLink(slug, btn) {
+    var url = linkFor(slug);
+    var label = btn.querySelector("span") || btn, old = label.textContent;
+    var done = function () {
+      label.textContent = "Copied"; btn.classList.add("done"); toast("Link copied: " + url);
+      setTimeout(function () { label.textContent = old; btn.classList.remove("done"); }, 1600);
+    };
+    var fallback = function () {
+      var ta = document.createElement("textarea"); ta.value = url; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt("Copy this link:", url);
+    };
+    try { navigator.clipboard.writeText(url).then(done, fallback); } catch (e) { fallback(); }
+  }
+
+  /* Search */
+  var input = $("q"), box = $("results"), active = -1, hits = [];
+  function norm(s) { return String(s).toLowerCase(); }
+  function score(g, terms) {
+    var title = norm(g.title), meta = norm(cats[g.category].name + " " + g.tags.join(" ") + " " + g.description), body = norm(g.text);
+    var total = 0;
+    for (var i = 0; i < terms.length; i++) {
+      var t = terms[i], s = 0;
+      if (title.indexOf(t) > -1) s += 10;
+      if (meta.indexOf(t) > -1) s += 6;
+      if (body.indexOf(t) > -1) s += 2;
+      if (!s) return 0;
+      total += s;
+    }
+    return total;
+  }
+  function highlight(text, terms) {
+    var out = esc(text);
+    terms.forEach(function (t) {
+      if (t.length < 2) return;
+      var re = new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+      out = out.replace(re, "<mark>$1</mark>");
+    });
+    return out;
+  }
+  function snippet(g, terms) {
+    var body = g.text, low = norm(body), at = -1;
+    for (var i = 0; i < terms.length && at < 0; i++) at = low.indexOf(terms[i]);
+    if (at < 0 || norm(g.description).indexOf(terms[0]) > -1) return g.description;
+    var start = Math.max(0, at - 60), end = Math.min(body.length, at + 110);
+    return (start ? "..." : "") + body.slice(start, end).trim() + (end < body.length ? "..." : "");
+  }
+  function closeResults() { box.classList.remove("open"); input.setAttribute("aria-expanded", "false"); active = -1; }
+  function runSearch() {
+    var q = norm(input.value).trim();
+    if (!q) { closeResults(); return; }
+    var terms = q.split(/\s+/);
+    hits = DB.guides.map(function (g) { return { g: g, s: score(g, terms) }; })
+      .filter(function (h) { return h.s > 0; }).sort(function (a, b) { return b.s - a.s; });
+    active = hits.length ? 0 : -1;
+    box.innerHTML = hits.length ? hits.map(function (h, i) {
+      return '<button class="result" type="button" role="option" id="r' + i + '" aria-selected="' + (i === active) + '" data-go="' + h.g.slug + '">' +
+        '<span class="cat">' + esc(cats[h.g.category].name) + '</span>' +
+        '<span class="t">' + highlight(h.g.title, terms) + '</span>' +
+        '<span class="s">' + highlight(snippet(h.g, terms), terms) + '</span></button>';
+    }).join("") : '<div class="empty">No guides match "' + esc(input.value.trim()) + '".</div>';
+    box.classList.add("open"); input.setAttribute("aria-expanded", "true");
+  }
+  function setActive(i) {
+    var items = box.querySelectorAll(".result"); if (!items.length) return;
+    active = (i + items.length) % items.length;
+    items.forEach(function (el, j) { el.setAttribute("aria-selected", j === active); });
+    items[active].scrollIntoView({ block: "nearest" });
+  }
+  input.addEventListener("input", runSearch);
+  input.addEventListener("focus", function () { if (input.value.trim()) runSearch(); });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === "Enter" && hits[active]) { e.preventDefault(); go(hits[active].g.slug); input.value = ""; closeResults(); input.blur(); }
+    else if (e.key === "Escape") { input.value = ""; closeResults(); input.blur(); }
+  });
+  box.addEventListener("mousedown", function (e) {
+    var r = e.target.closest("[data-go]"); if (!r) return;
+    e.preventDefault(); go(r.getAttribute("data-go")); input.value = ""; closeResults(); input.blur();
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".search")) closeResults(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== input && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); input.focus(); }
+  });
+
+  /* Mobile menu */
+  var menuBtn = document.querySelector(".menu-btn");
+  menuBtn.addEventListener("click", function () {
+    var open = document.body.classList.toggle("nav-open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+  document.querySelector(".scrim").addEventListener("click", function () { document.body.classList.remove("nav-open"); menuBtn.setAttribute("aria-expanded", "false"); });
+
+  render();
+})();
+</script>
+</body>
+</html>

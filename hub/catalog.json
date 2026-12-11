@@ -1,0 +1,57 @@
+{
+  "categories": [
+    { "id": "google", "name": "Google", "color": "#1f5fbf" },
+    { "id": "meta", "name": "Meta", "color": "#0866ff" },
+    { "id": "ghl", "name": "GoHighLevel", "color": "#0e8a6a" },
+    { "id": "domains", "name": "Domains & Hosting", "color": "#1b7a74" },
+    { "id": "customerly", "name": "Customerly", "color": "#6b4fd6" }
+  ],
+  "guides": [
+    {
+      "slug": "google-business-profile-access",
+      "category": "google",
+      "title": "Add us as an owner on Google Business Profile",
+      "description": "Invite our team as owners on your Google Business Profile in about two minutes. You stay the primary owner.",
+      "tags": ["gbp", "gmb", "google my business", "access", "owner", "manager", "invite", "people and access"],
+      "minutes": 2,
+      "updated": "2026-12-03"
+    },
+    {
+      "slug": "google-business-profile-post-media",
+      "category": "google",
+      "title": "Add photos and videos to a Google Business post",
+      "description": "Attach images and video to a Business Profile post, plus the posting habits that help local businesses get calls.",
+      "tags": ["gbp", "gmb", "google my business", "posts", "photos", "video", "update", "offer", "event"],
+      "minutes": 5,
+      "updated": "2026-12-02"
+    },
+    {
+      "slug": "ghl-sub-account-transfer",
+      "category": "ghl",
+      "title": "Transfer sub-accounts to our agency",
+      "description": "Move one or more HighLevel sub-accounts from your agency into ours using our relationship number.",
+      "tags": ["ghl", "highlevel", "go high level", "sub-account", "transfer", "relationship number", "agency", "migrate"],
+      "minutes": 5,
+      "updated": "2026-08-30"
+    },
+    {
+      "slug": "godaddy-delegate-access",
+      "category": "domains",
+      "title": "Give us delegate access on GoDaddy",
+      "description": "Invite us to manage your products and domains on GoDaddy without sharing your password.",
+      "tags": ["godaddy", "domain", "dns", "delegate access", "hosting", "invite"],
+      "minutes": 2,
+      "updated": "2026-08-30"
+    },
+    {
+      "slug": "customerly-phone-number",
+      "category": "customerly",
+      "title": "Buy a phone number and verify your identity",
+      "description": "Get a local or toll free business number in Customerly and complete the Persona identity check.",
+      "tags": ["customerly", "phone number", "sms", "texting", "verification", "persona", "area code", "toll free"],
+      "minutes": 10,
+      "updated": "2026-12-02",
+      "download": { "label": "PDF version", "href": "/g/customerly-phone-number/customerly-phone-number-setup.pdf" }
+    }
+  ]
+}

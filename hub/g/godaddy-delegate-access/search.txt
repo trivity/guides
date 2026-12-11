@@ -1,0 +1,47 @@
+
+GODADDY · ACCOUNT ACCESS
+Step-by-step guide
+How to Delegate Access on GoDaddy
+
+Granting Travis Linares (trivity@gmail.com) Products, Domains, & Purchase access to your GoDaddy account.
+
+SYNOPSIS — WHAT YOU'LL DO
+Sign in to GoDaddy and open My Products.
+In the left sidebar, go to Settings → Delegate Access.
+Under People who can access my account, click + Invite to Access.
+Enter the name and email, choose the access level, and click Invite.
+
+Takes about two minutes. The invitee gets an email they must accept before access becomes active.
+
+Step 1 — Open My Products
+
+Sign in at godaddy.com. In the top-left header, click the grid icon next to the GoDaddy logo, then choose Manage My Products.
+
+Figure 1 — The My Products menu in the GoDaddy header.
+Step 2 — Go to Settings → Delegate Access
+
+In the left-hand navigation, expand Settings and click Delegate Access.
+
+Figure 2 — Settings expanded, with Delegate Access selected.
+Step 3 — Click Invite to Access
+
+Scroll to People who can access my account and click the dashed + Invite to Access button.
+
+Figure 3 — The “People who can access my account” section.
+Step 4 — Fill in the invitation and click Invite
+
+In the Invite to Access dialog, enter the details below, select the access level, then click Invite.
+
+FIELD	ENTER EXACTLY
+Name	Travis Linares
+Email	trivity@gmail.com
+Access level requested	Products, Domains, & Purchase — the first radio button
+
+This level allows managing products and domains and purchasing with cards already stored in the profile. It does not allow viewing or changing payment information.
+
+Figure 4 — The Invite to Access dialog. Select the first option, then click Invite (it activates once all fields are complete).
+After you click Invite
+The invitation appears in your list as Pending.
+Travis receives an email at trivity@gmail.com and must accept it — access is not active until then.
+You can revoke or change the access level at any time from the same Delegate Access page.
+Reference: the three access levels are Products, Domains, & Purchase, Products & Domains, and Domains Only. Use the narrowest level that fits the task.

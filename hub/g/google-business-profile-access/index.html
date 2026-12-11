@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google Business Profile Access</title>
+<meta name="description" content="Quick steps to add our team as owners on your Google Business Profile.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #17202e;
+    --muted: #556173;
+    --line: #dde2ea;
+    --accent: #1f5fbf;
+    --accent-soft: #e6eefb;
+    --mark: #f2a516;
+    --good: #1d7a4c;
+    --good-soft: #e3f4ea;
+    --warn: #a4400f;
+    --warn-soft: #fbece3;
+    --mock-bg: #202124;
+    --mock-surface: #2d2e31;
+    --mock-ink: #e8eaed;
+    --mock-muted: #9aa0a6;
+    --mock-line: #3c4043;
+    --mock-blue: #8ab4f8;
+    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10151d; --surface: #171e29; --ink: #e8edf4; --muted: #9eabbd; --line: #2a3442;
+      --accent: #7fb0ff; --accent-soft: #1b2b45; --mark: #ffbe3d;
+      --good: #6fd3a0; --good-soft: #15302a; --warn: #ffa77a; --warn-soft: #3a2219;
+      --mock-bg: #0b0e13; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10151d; --surface: #171e29; --ink: #e8edf4; --muted: #9eabbd; --line: #2a3442;
+    --accent: #7fb0ff; --accent-soft: #1b2b45; --mark: #ffbe3d;
+    --good: #6fd3a0; --good-soft: #15302a; --warn: #ffa77a; --warn-soft: #3a2219;
+    --mock-bg: #0b0e13; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 48px 80px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 52px; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.45rem, 3.4vw, 1.85rem); letter-spacing: -0.01em; }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500;
+  }
+  .ui {
+    font-weight: 600; white-space: nowrap;
+    background: var(--accent-soft); color: var(--accent);
+    padding: 1px 7px; border-radius: 5px;
+  }
+
+  header { display: grid; gap: 16px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 0.85rem; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+  }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+  .path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.95rem; margin-top: 4px; }
+  .path span:not(.arr) { background: var(--surface); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+  .path .arr { color: var(--muted); }
+
+  section { display: grid; gap: 20px; }
+  .section-head { display: grid; gap: 8px; }
+  .section-head p { color: var(--muted); }
+
+  /* Emails */
+  .emails { display: grid; gap: 12px; }
+  .email {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 14px 14px 18px;
+  }
+  .email .n {
+    flex: none; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-weight: 700; font-size: 0.9rem;
+  }
+  .email .addr { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 1rem; overflow-wrap: anywhere; }
+  .email .role { display: block; font-family: var(--font-body); font-size: 0.85rem; color: var(--muted); }
+  button.copy {
+    flex: none; cursor: pointer; font: inherit; font-size: 0.9rem; font-weight: 600;
+    color: #fff; background: var(--accent); border: 0; border-radius: 8px; padding: 9px 16px;
+    min-width: 84px;
+  }
+  :root[data-theme="dark"] button.copy { color: #10151d; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) button.copy { color: #10151d; } }
+  button.copy.done { background: var(--good); }
+
+  /* Steps */
+  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; counter-reset: step; }
+  ol.steps > li { counter-increment: step; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; }
+  ol.steps > li::before {
+    content: counter(step);
+    grid-row: 1 / span 3;
+    width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--ink); color: var(--bg);
+    font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+  }
+  .step-body { display: grid; gap: 12px; min-width: 0; }
+  .step-body ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+
+  .callout {
+    border-radius: 10px; padding: 14px 16px; font-size: 0.96rem;
+    background: var(--accent-soft); color: var(--ink); display: grid; gap: 4px;
+  }
+  .callout strong { color: var(--accent); }
+  .callout.warn { background: var(--warn-soft); }
+  .callout.warn strong { color: var(--warn); }
+
+  /* Illustrated UI mockups */
+  figure { margin: 4px 0 0; display: grid; gap: 8px; }
+  figcaption { font-size: 0.88rem; color: var(--muted); }
+  .mock {
+    background: var(--mock-bg); color: var(--mock-ink); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px; font-family: Roboto, Arial, sans-serif; font-size: 14px;
+    overflow: hidden;
+  }
+  .mock .hl { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 8px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mock .hl { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { outline-color: rgba(242, 165, 22, 0.45); } }
+  }
+  .m-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .m-title { font-size: 16px; }
+  .m-dots { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; line-height: 1; }
+  .m-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  .m-tool { border: 1px solid var(--mock-line); border-radius: 8px; padding: 6px 10px; color: var(--mock-blue); font-size: 13px; }
+  .m-menu {
+    margin-top: 12px; margin-left: auto; width: min(260px, 100%);
+    background: var(--mock-surface); border-radius: 8px; padding: 6px 0;
+    box-shadow: 0 4px 14px rgba(0,0,0,.4);
+  }
+  .m-menu div { padding: 9px 16px; }
+  .m-menu .hl { outline-offset: -3px; }
+  .m-settings { display: grid; gap: 2px; }
+  .m-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 12px; border-radius: 8px; }
+  .m-row span:last-child { color: var(--mock-muted); }
+  .m-dialog { max-width: 380px; margin: 0 auto; background: var(--mock-surface); border-radius: 10px; padding: 18px; display: grid; gap: 14px; }
+  .m-field { border: 1px solid var(--mock-muted); border-radius: 6px; padding: 10px 12px; color: var(--mock-ink); overflow-wrap: anywhere; }
+  .m-label { font-size: 12px; color: var(--mock-muted); margin-bottom: 4px; }
+  .m-select { display: flex; justify-content: space-between; }
+  .m-actions { display: flex; justify-content: flex-end; gap: 10px; }
+  .m-btn { padding: 8px 16px; border-radius: 18px; color: var(--mock-blue); }
+  .m-btn.primary { background: var(--mock-blue); color: #202124; font-weight: 600; }
+  .m-people-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .m-add { display: inline-flex; align-items: center; gap: 6px; color: var(--mock-blue); padding: 6px 10px; }
+  .m-person { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--mock-line); }
+  .m-person span:last-child { color: var(--mock-muted); flex: none; }
+
+  /* Roles */
+  .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .role-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 8px; align-content: start; }
+  .role-card p { font-size: 0.96rem; color: var(--muted); }
+  .role-card.pick { border: 2px solid var(--good); }
+  .role-card .badge { justify-self: start; font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--good-soft); color: var(--good); }
+  .role-card.no .badge { background: var(--warn-soft); color: var(--warn); }
+
+  .checklist { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .checklist li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .checklist li:last-child { border-bottom: 0; }
+  .checklist input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+  .checklist label { cursor: pointer; }
+
+  dl.trouble { margin: 0; display: grid; gap: 16px; }
+  dl.trouble dt { font-weight: 700; }
+  dl.trouble dd { margin: 2px 0 0; color: var(--muted); font-size: 0.96rem; }
+
+  footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; padding-block: 28px 56px; }
+    .wrap { gap: 44px; }
+    .roles { grid-template-columns: minmax(0, 1fr); }
+    ol.steps > li { grid-template-columns: minmax(0, 1fr); }
+    ol.steps > li::before { grid-row: auto; width: 34px; height: 34px; font-size: 1rem; }
+    .email { flex-wrap: wrap; }
+    .email .addr { flex-basis: calc(100% - 42px); }
+    button.copy { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">Google Business Profile guide</span>
+    <h1>Add our team to your Google Business Profile</h1>
+    <p class="lede">This gives us owner access so we can manage your listing for you. You stay the primary owner, nothing changes for customers, and you can remove us any time.</p>
+    <div class="meta">
+      <span class="chip">About 2 minutes</span>
+      <span class="chip">Works on computer or phone</span>
+      <span class="chip">No password sharing</span>
+    </div>
+    <div class="path" aria-label="Click path">
+      <span>⋮ menu</span><span class="arr" aria-hidden="true">→</span>
+      <span>Business Profile settings</span><span class="arr" aria-hidden="true">→</span>
+      <span>People and access</span><span class="arr" aria-hidden="true">→</span>
+      <span>Add</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="emails-title">
+    <div class="section-head">
+      <span class="eyebrow">You will need</span>
+      <h2 id="emails-title">The two emails to invite</h2>
+      <p>Invite both, one at a time, each with <strong>Owner</strong> access.</p>
+    </div>
+    <div class="emails">
+      <div class="email">
+        <span class="n">1</span>
+        <span class="addr">trivity@gmail.com</span>
+        <button class="copy" type="button" data-email="trivity@gmail.com">Copy</button>
+      </div>
+      <div class="email">
+        <span class="n">2</span>
+        <span class="addr">help@totalsupport.io</span>
+        <button class="copy" type="button" data-email="help@totalsupport.io">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="steps-title">
+    <div class="section-head">
+      <span class="eyebrow">Step by step</span>
+      <h2 id="steps-title">How to send the invites</h2>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <h3>Sign in with the account that owns the profile</h3>
+        <div class="step-body">
+          <p>Use the Google account that originally set up or verified your business. If you are not sure which one it is, check the inbox that gets Google Business Profile emails.</p>
+        </div>
+      </li>
+
+      <li>
+        <h3>Open your Business Profile</h3>
+        <div class="step-body">
+          <p>Go to Google.com and search your exact business name, or search <strong>my business</strong>. Your management panel, <span class="ui">Your business on Google</span>, appears at the top of the results.</p>
+          <p>You can also go to <a href="https://business.google.com" target="_blank" rel="noopener">business.google.com</a> and pick your business from the list.</p>
+          <p>On a phone, open the Google Maps app, tap your profile picture, then <strong>Your Business Profile</strong>.</p>
+        </div>
+      </li>
+
+      <li>
+        <h3>Open <span class="ui">Business Profile settings</span></h3>
+        <div class="step-body">
+          <p>Click the three dot menu <strong>⋮</strong> in the top right corner of the panel, then click <strong>Business Profile settings</strong>.</p>
+          <figure>
+            <div class="mock" role="img" aria-label="Illustration of the Your business on Google panel with the three dot menu open and Business Profile settings highlighted.">
+              <div class="m-panel-head">
+                <span class="m-title">Your business on Google</span>
+                <span class="m-dots hl">⋮</span>
+              </div>
+              <div class="m-tools">
+                <span class="m-tool">Edit profile</span><span class="m-tool">Reviews</span><span class="m-tool">Photos</span><span class="m-tool">Posts</span>
+              </div>
+              <div class="m-menu">
+                <div class="hl">Business Profile settings</div>
+                <div>Add photos</div>
+                <div>Share profile</div>
+              </div>
+            </div>
+            <figcaption>Illustration. Your screen may look slightly different.</figcaption>
+          </figure>
+        </div>
+      </li>
+
+      <li>
+        <h3>Click <span class="ui">People and access</span></h3>
+        <div class="step-body">
+          <p>This page lists everyone who can manage the profile. Then click <span class="ui">+ Add</span> in the top left of the People and access window.</p>
+          <figure>
+            <div class="mock" role="img" aria-label="Illustration of the settings list with People and access highlighted, and the People and access window with an Add button highlighted.">
+              <div class="m-settings">
+                <div class="m-row hl"><span>People and access</span><span>›</span></div>
+                <div class="m-row"><span>Business Profile ID</span><span>›</span></div>
+                <div class="m-row"><span>Advanced settings</span><span>›</span></div>
+              </div>
+              <div style="height:18px"></div>
+              <div class="m-people-head">
+                <span class="m-add hl">+ Add</span>
+                <span style="color:var(--mock-muted)">People and access</span>
+              </div>
+              <div class="m-person"><span>you@yourbusiness.com</span><span>Primary owner</span></div>
+            </div>
+            <figcaption>Illustration of People and access, then the Add button.</figcaption>
+          </figure>
+        </div>
+      </li>
+
+      <li>
+        <h3>Paste the first email and choose <span class="ui">Owner</span></h3>
+        <div class="step-body">
+          <p>Paste <strong>trivity@gmail.com</strong> into the name or email box. Under <strong>Access</strong>, choose <strong>Owner</strong>, then click <strong>Invite</strong>.</p>
+          <figure>
+            <div class="mock" role="img" aria-label="Illustration of the Add new user dialog with the email trivity@gmail.com, Access set to Owner, and an Invite button highlighted.">
+              <div class="m-dialog">
+                <span class="m-title">Add new user</span>
+                <div>
+                  <div class="m-label">Name or email</div>
+                  <div class="m-field">trivity@gmail.com</div>
+                </div>
+                <div>
+                  <div class="m-label">Access</div>
+                  <div class="m-field m-select hl"><span>Owner</span><span>▾</span></div>
+                </div>
+                <div class="m-actions"><span class="m-btn">Cancel</span><span class="m-btn primary hl">Invite</span></div>
+              </div>
+            </div>
+            <figcaption>Illustration of the Add new user dialog.</figcaption>
+          </figure>
+          <div class="callout warn">
+            <strong>Choose Owner, not Primary owner</strong>
+            <span>Primary owner would hand over control of your profile. Owner lets us do the work while you keep full control.</span>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <h3>Repeat for the second email</h3>
+        <div class="step-body">
+          <p>Click <span class="ui">+ Add</span> again, paste <strong>help@totalsupport.io</strong>, choose <strong>Owner</strong>, and click <strong>Invite</strong>.</p>
+          <p>Both emails should now show in the list as <strong>Pending</strong>. That is expected. They switch to Owner once we accept, usually the same day.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="roles-title">
+    <div class="section-head">
+      <span class="eyebrow">Why Owner</span>
+      <h2 id="roles-title">What each access level means</h2>
+    </div>
+    <div class="roles">
+      <div class="role-card pick">
+        <span class="badge">Choose this</span>
+        <h3>Owner</h3>
+        <p>Can edit info, reply to reviews, post updates, add photos and manage the listing. Cannot remove you or take over the profile.</p>
+      </div>
+      <div class="role-card">
+        <span class="badge" style="background:var(--accent-soft);color:var(--accent)">Not enough</span>
+        <h3>Manager</h3>
+        <p>Can edit most things, but cannot handle some settings we need, like linking Google Ads or managing other users.</p>
+      </div>
+      <div class="role-card no">
+        <span class="badge">Do not choose</span>
+        <h3>Primary owner</h3>
+        <p>Transfers top control of the profile. Only one person has this, and it should stay you.</p>
+      </div>
+      <div class="role-card">
+        <span class="badge" style="background:var(--accent-soft);color:var(--accent)">You can always</span>
+        <h3>Remove us later</h3>
+        <p>Go back to People and access, click our email, and choose <strong>Remove</strong>. It takes effect right away.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="check-title">
+    <div class="section-head">
+      <span class="eyebrow">Before you close the tab</span>
+      <h2 id="check-title">Quick checklist</h2>
+    </div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c1"><label for="c1">trivity@gmail.com invited as Owner</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">help@totalsupport.io invited as Owner</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">Both show as Pending in People and access</label></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="trouble-title">
+    <div class="section-head">
+      <span class="eyebrow">Troubleshooting</span>
+      <h2 id="trouble-title">If something looks different</h2>
+    </div>
+    <dl class="trouble">
+      <div>
+        <dt>I do not see People and access</dt>
+        <dd>You are probably signed in with an account that is not an owner. Switch Google accounts (click your profile picture in the top right) to the one that set up the profile, or ask whoever set it up to add you as an Owner first.</dd>
+      </div>
+      <div>
+        <dt>The panel does not show up when I search</dt>
+        <dd>Make sure you are signed in, then search <strong>my business</strong> or go straight to <a href="https://business.google.com" target="_blank" rel="noopener">business.google.com</a>.</dd>
+      </div>
+      <div>
+        <dt>The Owner option is greyed out</dt>
+        <dd>Only the primary owner can add other owners. If you are a Manager, choose Manager for now and let us know, or ask the primary owner to send the invites.</dd>
+      </div>
+      <div>
+        <dt>The profile is not verified yet</dt>
+        <dd>You can still invite us. Tell us, and we can help finish verification once we have access.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <footer>That's it. We get an email as soon as the invites are sent and accept them on our end. Google occasionally renames buttons, so if a label does not match exactly, look for the closest option.</footer>
+</div>
+
+<script>
+  document.querySelectorAll("button.copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var email = btn.getAttribute("data-email");
+      var finish = function (ok) {
+        btn.textContent = ok ? "Copied" : "Select it";
+        btn.classList.toggle("done", ok);
+        setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1600);
+      };
+      try {
+        navigator.clipboard.writeText(email).then(function () { finish(true); }, function () { finish(false); });
+      } catch (e) { finish(false); }
+    });
+  });
+  (function () {
+    var KEY = "gbp-access-checklist", saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+    document.querySelectorAll(".checklist input").forEach(function (box) {
+      if (saved[box.id]) box.checked = true;
+      box.addEventListener("change", function () {
+        saved[box.id] = box.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      });
+    });
+  })();
+</script>
+</body>
+</html>
