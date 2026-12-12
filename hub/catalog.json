@@ -1,10 +1,35 @@
 {
   "categories": [
-    { "id": "google", "name": "Google", "color": "#1f5fbf" },
-    { "id": "meta", "name": "Meta", "color": "#0866ff" },
-    { "id": "ghl", "name": "GoHighLevel", "color": "#0e8a6a" },
-    { "id": "domains", "name": "Domains & Hosting", "color": "#1b7a74" },
-    { "id": "customerly", "name": "Customerly", "color": "#6b4fd6" }
+    {
+      "id": "google",
+      "name": "Google",
+      "color": "#1f5fbf"
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "color": "#0866ff"
+    },
+    {
+      "id": "ghl",
+      "name": "GoHighLevel",
+      "color": "#0e8a6a"
+    },
+    {
+      "id": "websites",
+      "name": "Websites",
+      "color": "#2271b1"
+    },
+    {
+      "id": "domains",
+      "name": "Domains & Hosting",
+      "color": "#1b7a74"
+    },
+    {
+      "id": "customerly",
+      "name": "Customerly",
+      "color": "#6b4fd6"
+    }
   ],
   "guides": [
     {
@@ -12,7 +37,16 @@
       "category": "google",
       "title": "Add us as an owner on Google Business Profile",
       "description": "Invite our team as owners on your Google Business Profile in about two minutes. You stay the primary owner.",
-      "tags": ["gbp", "gmb", "google my business", "access", "owner", "manager", "invite", "people and access"],
+      "tags": [
+        "gbp",
+        "gmb",
+        "google my business",
+        "access",
+        "owner",
+        "manager",
+        "invite",
+        "people and access"
+      ],
       "minutes": 2,
       "updated": "2026-12-03"
     },
@@ -21,7 +55,17 @@
       "category": "google",
       "title": "Add photos and videos to a Google Business post",
       "description": "Attach images and video to a Business Profile post, plus the posting habits that help local businesses get calls.",
-      "tags": ["gbp", "gmb", "google my business", "posts", "photos", "video", "update", "offer", "event"],
+      "tags": [
+        "gbp",
+        "gmb",
+        "google my business",
+        "posts",
+        "photos",
+        "video",
+        "update",
+        "offer",
+        "event"
+      ],
       "minutes": 5,
       "updated": "2026-12-02"
     },
@@ -30,7 +74,16 @@
       "category": "ghl",
       "title": "Transfer sub-accounts to our agency",
       "description": "Move one or more HighLevel sub-accounts from your agency into ours using our relationship number.",
-      "tags": ["ghl", "highlevel", "go high level", "sub-account", "transfer", "relationship number", "agency", "migrate"],
+      "tags": [
+        "ghl",
+        "highlevel",
+        "go high level",
+        "sub-account",
+        "transfer",
+        "relationship number",
+        "agency",
+        "migrate"
+      ],
       "minutes": 5,
       "updated": "2026-08-30"
     },
@@ -39,7 +92,14 @@
       "category": "domains",
       "title": "Give us delegate access on GoDaddy",
       "description": "Invite us to manage your products and domains on GoDaddy without sharing your password.",
-      "tags": ["godaddy", "domain", "dns", "delegate access", "hosting", "invite"],
+      "tags": [
+        "godaddy",
+        "domain",
+        "dns",
+        "delegate access",
+        "hosting",
+        "invite"
+      ],
       "minutes": 2,
       "updated": "2026-08-30"
     },
@@ -48,10 +108,41 @@
       "category": "customerly",
       "title": "Buy a phone number and verify your identity",
       "description": "Get a local or toll free business number in Customerly and complete the Persona identity check.",
-      "tags": ["customerly", "phone number", "sms", "texting", "verification", "persona", "area code", "toll free"],
+      "tags": [
+        "customerly",
+        "phone number",
+        "sms",
+        "texting",
+        "verification",
+        "persona",
+        "area code",
+        "toll free"
+      ],
       "minutes": 10,
       "updated": "2026-12-02",
-      "download": { "label": "PDF version", "href": "/g/customerly-phone-number/customerly-phone-number-setup.pdf" }
+      "download": {
+        "label": "PDF version",
+        "href": "/g/customerly-phone-number/customerly-phone-number-setup.pdf"
+      }
+    },
+    {
+      "slug": "wordpress-admin-access",
+      "category": "websites",
+      "title": "Add us as an administrator on WordPress",
+      "description": "Create an Administrator login for our team on your WordPress site in about three minutes, without sharing your password.",
+      "tags": [
+        "wordpress",
+        "wp",
+        "wp-admin",
+        "website",
+        "admin",
+        "administrator",
+        "user",
+        "access",
+        "login"
+      ],
+      "minutes": 3,
+      "updated": "2026-12-12"
     }
   ]
 }

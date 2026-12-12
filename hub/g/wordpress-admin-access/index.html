@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WordPress Admin Access</title>
+<meta name="description" content="Quick steps to add our team as an administrator on your WordPress website.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #17202e;
+    --muted: #556173;
+    --line: #dde2ea;
+    --accent: #1f5fbf;
+    --accent-soft: #e6eefb;
+    --mark: #f2a516;
+    --good: #1d7a4c;
+    --good-soft: #e3f4ea;
+    --warn: #a4400f;
+    --warn-soft: #fbece3;
+    --mock-bg: #202124;
+    --mock-surface: #2d2e31;
+    --mock-ink: #e8eaed;
+    --mock-muted: #9aa0a6;
+    --mock-line: #3c4043;
+    --mock-blue: #8ab4f8;
+    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10151d; --surface: #171e29; --ink: #e8edf4; --muted: #9eabbd; --line: #2a3442;
+      --accent: #7fb0ff; --accent-soft: #1b2b45; --mark: #ffbe3d;
+      --good: #6fd3a0; --good-soft: #15302a; --warn: #ffa77a; --warn-soft: #3a2219;
+      --mock-bg: #0b0e13; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10151d; --surface: #171e29; --ink: #e8edf4; --muted: #9eabbd; --line: #2a3442;
+    --accent: #7fb0ff; --accent-soft: #1b2b45; --mark: #ffbe3d;
+    --good: #6fd3a0; --good-soft: #15302a; --warn: #ffa77a; --warn-soft: #3a2219;
+    --mock-bg: #0b0e13; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 48px 80px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 52px; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.45rem, 3.4vw, 1.85rem); letter-spacing: -0.01em; }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500;
+  }
+  .ui {
+    font-weight: 600; white-space: nowrap;
+    background: var(--accent-soft); color: var(--accent);
+    padding: 1px 7px; border-radius: 5px;
+  }
+
+  header { display: grid; gap: 16px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 0.85rem; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+  }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+  .path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.95rem; margin-top: 4px; }
+  .path span:not(.arr) { background: var(--surface); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+  .path .arr { color: var(--muted); }
+
+  section { display: grid; gap: 20px; }
+  .section-head { display: grid; gap: 8px; }
+  .section-head p { color: var(--muted); }
+
+  /* Emails */
+  .emails { display: grid; gap: 12px; }
+  .email {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 14px 14px 18px;
+  }
+  .email .n {
+    flex: none; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-weight: 700; font-size: 0.9rem;
+  }
+  .email .addr { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 1rem; overflow-wrap: anywhere; }
+  .email .role { display: block; font-family: var(--font-body); font-size: 0.85rem; color: var(--muted); }
+  button.copy {
+    flex: none; cursor: pointer; font: inherit; font-size: 0.9rem; font-weight: 600;
+    color: #fff; background: var(--accent); border: 0; border-radius: 8px; padding: 9px 16px;
+    min-width: 84px;
+  }
+  :root[data-theme="dark"] button.copy { color: #10151d; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) button.copy { color: #10151d; } }
+  button.copy.done { background: var(--good); }
+
+  /* Steps */
+  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; counter-reset: step; }
+  ol.steps > li { counter-increment: step; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; }
+  ol.steps > li::before {
+    content: counter(step);
+    grid-row: 1 / span 3;
+    width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--ink); color: var(--bg);
+    font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+  }
+  .step-body { display: grid; gap: 12px; min-width: 0; }
+  .step-body ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+
+  .callout {
+    border-radius: 10px; padding: 14px 16px; font-size: 0.96rem;
+    background: var(--accent-soft); color: var(--ink); display: grid; gap: 4px;
+  }
+  .callout strong { color: var(--accent); }
+  .callout.warn { background: var(--warn-soft); }
+  .callout.warn strong { color: var(--warn); }
+
+  /* Illustrated UI mockups */
+  figure { margin: 4px 0 0; display: grid; gap: 8px; }
+  figcaption { font-size: 0.88rem; color: var(--muted); }
+  .mock {
+    background: var(--mock-bg); color: var(--mock-ink); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px; font-family: Roboto, Arial, sans-serif; font-size: 14px;
+    overflow: hidden;
+  }
+  .mock .hl { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 8px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mock .hl { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { outline-color: rgba(242, 165, 22, 0.45); } }
+  }
+  .m-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .m-title { font-size: 16px; }
+  .m-dots { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; line-height: 1; }
+  .m-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  .m-tool { border: 1px solid var(--mock-line); border-radius: 8px; padding: 6px 10px; color: var(--mock-blue); font-size: 13px; }
+  .m-menu {
+    margin-top: 12px; margin-left: auto; width: min(260px, 100%);
+    background: var(--mock-surface); border-radius: 8px; padding: 6px 0;
+    box-shadow: 0 4px 14px rgba(0,0,0,.4);
+  }
+  .m-menu div { padding: 9px 16px; }
+  .m-menu .hl { outline-offset: -3px; }
+  .m-settings { display: grid; gap: 2px; }
+  .m-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 12px; border-radius: 8px; }
+  .m-row span:last-child { color: var(--mock-muted); }
+  .m-dialog { max-width: 380px; margin: 0 auto; background: var(--mock-surface); border-radius: 10px; padding: 18px; display: grid; gap: 14px; }
+  .m-field { border: 1px solid var(--mock-muted); border-radius: 6px; padding: 10px 12px; color: var(--mock-ink); overflow-wrap: anywhere; }
+  .m-label { font-size: 12px; color: var(--mock-muted); margin-bottom: 4px; }
+  .m-select { display: flex; justify-content: space-between; }
+  .m-actions { display: flex; justify-content: flex-end; gap: 10px; }
+  .m-btn { padding: 8px 16px; border-radius: 18px; color: var(--mock-blue); }
+  .m-btn.primary { background: var(--mock-blue); color: #202124; font-weight: 600; }
+  .m-people-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .m-add { display: inline-flex; align-items: center; gap: 6px; color: var(--mock-blue); padding: 6px 10px; }
+  .m-person { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--mock-line); }
+  .m-person span:last-child { color: var(--mock-muted); flex: none; }
+
+  /* Roles */
+  .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .role-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 8px; align-content: start; }
+  .role-card p { font-size: 0.96rem; color: var(--muted); }
+  .role-card.pick { border: 2px solid var(--good); }
+  .role-card .badge { justify-self: start; font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--good-soft); color: var(--good); }
+  .role-card.no .badge { background: var(--warn-soft); color: var(--warn); }
+
+  .checklist { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .checklist li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .checklist li:last-child { border-bottom: 0; }
+  .checklist input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+  .checklist label { cursor: pointer; }
+
+  dl.trouble { margin: 0; display: grid; gap: 16px; }
+  dl.trouble dt { font-weight: 700; }
+  dl.trouble dd { margin: 2px 0 0; color: var(--muted); font-size: 0.96rem; }
+
+  footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; padding-block: 28px 56px; }
+    .wrap { gap: 44px; }
+    .roles { grid-template-columns: minmax(0, 1fr); }
+    ol.steps > li { grid-template-columns: minmax(0, 1fr); }
+    ol.steps > li::before { grid-row: auto; width: 34px; height: 34px; font-size: 1rem; }
+    .email { flex-wrap: wrap; }
+    .email .addr { flex-basis: calc(100% - 42px); }
+    button.copy { width: 100%; }
+  }
+  .m-wp { display: grid; grid-template-columns: 150px minmax(0,1fr); min-height: 200px; border-radius: 8px; overflow: hidden; background: #f0f0f1; color: #1d2327; }
+  .m-wp-side { background: #1d2327; color: #f0f0f1; padding: 8px 0; font-size: 13px; }
+  .m-wp-side div { padding: 7px 12px; }
+  .m-wp-side .on { background: #2271b1; color: #fff; }
+  .m-wp-side .sub { background: #2c3338; padding-left: 20px; color: #c3c4c7; }
+  .m-wp-side .sub.hl { color: #fff; }
+  .m-wp-main { padding: 14px; display: grid; gap: 10px; align-content: start; }
+  .m-wp-h { font-size: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .m-wp-btn { border: 1px solid #2271b1; color: #2271b1; border-radius: 3px; padding: 3px 8px; font-size: 13px; background: #f6f7f7; }
+  .m-wp-btn.primary { background: #2271b1; color: #fff; }
+  .m-wp-row { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 10px; align-items: center; font-size: 13px; }
+  .m-wp-in { background: #fff; border: 1px solid #8c8f94; border-radius: 4px; padding: 6px 8px; overflow-wrap: anywhere; }
+  .m-wp-sel { display: flex; justify-content: space-between; }
+  @media (max-width: 520px) { .m-wp { grid-template-columns: 1fr; } .m-wp-side { display: none; } .m-wp-row { grid-template-columns: 1fr; gap: 4px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">WordPress guide</span>
+    <h1>Add our team as an administrator on WordPress</h1>
+    <p class="lede">This creates a separate login for us so we can work on your website. You never have to share your own password, and you can remove our access at any time.</p>
+    <div class="meta">
+      <span class="chip">About 3 minutes</span>
+      <span class="chip">Done from your WordPress dashboard</span>
+      <span class="chip">No password sharing</span>
+    </div>
+    <div class="path" aria-label="Click path">
+      <span>yoursite.com/wp-admin</span><span class="arr" aria-hidden="true">→</span>
+      <span>Users</span><span class="arr" aria-hidden="true">→</span>
+      <span>Add New User</span><span class="arr" aria-hidden="true">→</span>
+      <span>Role: Administrator</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="emails-title">
+    <div class="section-head">
+      <span class="eyebrow">You will need</span>
+      <h2 id="emails-title">The email to invite</h2>
+      <p>Create one new user with this email and the <strong>Administrator</strong> role.</p>
+    </div>
+    <div class="emails">
+      <div class="email">
+        <span class="n">1</span>
+        <span class="addr">oz@travis.chat</span>
+        <button class="copy" type="button" data-email="oz@travis.chat">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="steps-title">
+    <div class="section-head">
+      <span class="eyebrow">Step by step</span>
+      <h2 id="steps-title">How to add the user</h2>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <h3>Log in to your WordPress dashboard</h3>
+        <div class="step-body">
+          <p>Go to your website address with <strong>/wp-admin</strong> on the end, for example <strong>yourbusiness.com/wp-admin</strong>, and log in with your usual WordPress username and password.</p>
+          <p>You need to be an <strong>Administrator</strong> yourself to add new users. If you set up the website, you almost certainly are.</p>
+        </div>
+      </li>
+
+      <li>
+        <h3>Go to <span class="ui">Users</span> then <span class="ui">Add New User</span></h3>
+        <div class="step-body">
+          <p>In the dark menu on the left, hover over or click <strong>Users</strong>, then click <strong>Add New User</strong>. On older versions of WordPress this is called <strong>Add New</strong>.</p>
+          <figure>
+            <div class="mock" role="img" aria-label="Illustration of the WordPress dashboard menu with Users open and Add New User highlighted.">
+              <div class="m-wp">
+                <div class="m-wp-side">
+                  <div>Dashboard</div><div>Posts</div><div>Media</div><div>Pages</div><div>Appearance</div><div>Plugins</div>
+                  <div class="on">Users</div>
+                  <div class="sub">All Users</div>
+                  <div class="sub hl">Add New User</div>
+                  <div class="sub">Profile</div>
+                  <div>Settings</div>
+                </div>
+                <div class="m-wp-main">
+                  <div class="m-wp-h">Users <span class="m-wp-btn">Add New User</span></div>
+                  <div style="font-size:13px;color:#50575e">All (1) | Administrator (1)</div>
+                  <div class="m-wp-in">you@yourbusiness.com &nbsp; Administrator</div>
+                </div>
+              </div>
+            </div>
+            <figcaption>Illustration. Your menu may have extra items from plugins.</figcaption>
+          </figure>
+        </div>
+      </li>
+
+      <li>
+        <h3>Fill in the new user form</h3>
+        <div class="step-body">
+          <p>Enter these details. Anything not listed here can be left as it is.</p>
+          <ul>
+            <li><strong>Username:</strong> <strong>oz</strong> (if that is taken, use <strong>oztravis</strong>). Usernames cannot be changed later.</li>
+            <li><strong>Email:</strong> <strong>oz@travis.chat</strong></li>
+            <li><strong>First Name / Last Name / Website:</strong> optional, leave blank if you like.</li>
+            <li><strong>Password:</strong> leave the strong password WordPress generates. You do not need to save it or send it to us.</li>
+            <li><strong>Send User Notification:</strong> keep this box <strong>checked</strong>. WordPress emails us a secure link to set our own password.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li>
+        <h3>Set the role to <span class="ui">Administrator</span> and add the user</h3>
+        <div class="step-body">
+          <p>At the bottom of the form, open the <strong>Role</strong> menu (it starts on Subscriber) and choose <strong>Administrator</strong>. Then click the blue <strong>Add New User</strong> button.</p>
+          <figure>
+            <div class="mock" role="img" aria-label="Illustration of the Add New User form with email oz@travis.chat, Send User Notification checked, Role set to Administrator, and the Add New User button highlighted.">
+              <div class="m-wp" style="grid-template-columns:1fr">
+                <div class="m-wp-main">
+                  <div class="m-wp-h">Add New User</div>
+                  <div class="m-wp-row"><span>Username (required)</span><span class="m-wp-in">oz</span></div>
+                  <div class="m-wp-row"><span>Email (required)</span><span class="m-wp-in">oz@travis.chat</span></div>
+                  <div class="m-wp-row"><span>Password</span><span class="m-wp-in" style="color:#50575e">●●●●●●●●●●●●&nbsp; Strong</span></div>
+                  <div class="m-wp-row"><span>Send User Notification</span><span>☑ Send the new user an email about their account</span></div>
+                  <div class="m-wp-row"><span>Role</span><span class="m-wp-in m-wp-sel hl"><span>Administrator</span><span>▾</span></span></div>
+                  <div><span class="m-wp-btn primary hl">Add New User</span></div>
+                </div>
+              </div>
+            </div>
+            <figcaption>Illustration of the Add New User form.</figcaption>
+          </figure>
+          <div class="callout warn">
+            <strong>Pick Administrator, not Editor</strong>
+            <span>Editor only lets us change posts and pages. We need Administrator to update plugins, themes and settings.</span>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <h3>Let us know it is done</h3>
+        <div class="step-body">
+          <p>You should see a message that says <strong>New user created</strong>, and the new user appears in <strong>Users → All Users</strong> with the role Administrator. We get the email right away and set our own password on our end.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="roles-title">
+    <div class="section-head">
+      <span class="eyebrow">Why Administrator</span>
+      <h2 id="roles-title">What each role means</h2>
+    </div>
+    <div class="roles">
+      <div class="role-card pick">
+        <span class="badge">Choose this</span>
+        <h3>Administrator</h3>
+        <p>Full access to the dashboard: pages, plugins, themes, settings and users. This is what we need to build, fix and maintain the site.</p>
+      </div>
+      <div class="role-card">
+        <span class="badge" style="background:var(--accent-soft);color:var(--accent)">Not enough</span>
+        <h3>Editor, Author and others</h3>
+        <p>Can work on content only. No access to plugins, themes, settings or site health, so most of our work would be blocked.</p>
+      </div>
+      <div class="role-card">
+        <span class="badge" style="background:var(--accent-soft);color:var(--accent)">You stay in control</span>
+        <h3>Your account is unchanged</h3>
+        <p>Adding us does not change your own login or password, and you remain an Administrator too.</p>
+      </div>
+      <div class="role-card">
+        <span class="badge" style="background:var(--accent-soft);color:var(--accent)">You can always</span>
+        <h3>Remove us later</h3>
+        <p>Go to <strong>Users → All Users</strong>, hover over our username and click <strong>Delete</strong>. When asked, give any content we made to your own account.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="check-title">
+    <div class="section-head">
+      <span class="eyebrow">Before you close the tab</span>
+      <h2 id="check-title">Quick checklist</h2>
+    </div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c1"><label for="c1">New user created with the email oz@travis.chat</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">Role set to Administrator</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">Send User Notification was checked</label></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="trouble-title">
+    <div class="section-head">
+      <span class="eyebrow">Troubleshooting</span>
+      <h2 id="trouble-title">If something looks different</h2>
+    </div>
+    <dl class="trouble">
+      <div>
+        <dt>I do not see a Users menu</dt>
+        <dd>Your own account is not an Administrator. Ask whoever built the site to add us, or to make you an Administrator first.</dd>
+      </div>
+      <div>
+        <dt>/wp-admin does not open a login page</dt>
+        <dd>Some sites use a custom login address for security, or are built on a different platform. Try <strong>yoursite.com/wp-login.php</strong>, check with your web developer or host, or tell us and we will help find it.</dd>
+      </div>
+      <div>
+        <dt>It says the username or email already exists</dt>
+        <dd>We may already have a login. Check <strong>Users → All Users</strong> for oz@travis.chat, click it, change the <strong>Role</strong> to Administrator and click <strong>Update User</strong>.</dd>
+      </div>
+      <div>
+        <dt>My site is on WordPress.com</dt>
+        <dd>The steps are slightly different. Go to <strong>Users → All Users</strong>, click <strong>Add new user</strong> (or <strong>Invite</strong>), enter oz@travis.chat, choose <strong>Administrator</strong> and send the invite.</dd>
+      </div>
+      <div>
+        <dt>A security plugin blocked the new user</dt>
+        <dd>Plugins like Wordfence or iThemes can require approval for new admins. Look for a notice in the dashboard or an email from the plugin and approve it.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <footer>That's it. We get an email as soon as the user is created. WordPress occasionally renames buttons, so if a label does not match exactly, look for the closest option.</footer>
+</div>
+
+<script>
+  document.querySelectorAll("button.copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var email = btn.getAttribute("data-email");
+      var finish = function (ok) {
+        btn.textContent = ok ? "Copied" : "Select it";
+        btn.classList.toggle("done", ok);
+        setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1600);
+      };
+      try {
+        navigator.clipboard.writeText(email).then(function () { finish(true); }, function () { finish(false); });
+      } catch (e) { finish(false); }
+    });
+  });
+  (function () {
+    var KEY = "wp-admin-access-checklist", saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+    document.querySelectorAll(".checklist input").forEach(function (box) {
+      if (saved[box.id]) box.checked = true;
+      box.addEventListener("change", function () {
+        saved[box.id] = box.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      });
+    });
+  })();
+</script>
+</body>
+</html>
