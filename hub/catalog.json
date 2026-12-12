@@ -143,6 +143,26 @@
       ],
       "minutes": 3,
       "updated": "2026-12-12"
+    },
+    {
+      "slug": "wix-site-domain-access",
+      "category": "websites",
+      "title": "Give us access to your Wix site and domain",
+      "description": "Invite our team to your Wix site as Admin (Co-Owner) and Domain Manager so we can edit the site and manage the domain.",
+      "tags": [
+        "wix",
+        "website",
+        "domain",
+        "domain manager",
+        "co-owner",
+        "admin",
+        "collaborator",
+        "roles and permissions",
+        "invite",
+        "access"
+      ],
+      "minutes": 3,
+      "updated": "2026-12-12"
     }
   ]
 }
