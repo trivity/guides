@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Squarespace Domain Access</title>
+<meta name="description" content="Quick steps to give our team access to your Squarespace domain so we can update DNS records.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #17202e;
+    --muted: #556173;
+    --line: #dde2ea;
+    --accent: #1f5fbf;
+    --accent-soft: #e6eefb;
+    --mark: #f2a516;
+    --good: #1d7a4c;
+    --good-soft: #e3f4ea;
+    --warn: #a4400f;
+    --warn-soft: #fbece3;
+    --mock-bg: #202124;
+    --mock-surface: #2d2e31;
+    --mock-ink: #e8eaed;
+    --mock-muted: #9aa0a6;
+    --mock-line: #3c4043;
+    --mock-blue: #8ab4f8;
+    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10151d; --surface: #171e29; --ink: #e8edf4; --muted: #9eabbd; --line: #2a3442;
+      --accent: #7fb0ff; --accent-soft: #1b2b45; --mark: #ffbe3d;
+      --good: #6fd3a0; --good-soft: #15302a; --warn: #ffa77a; --warn-soft: #3a2219;
+      --mock-bg: #0b0e13; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10151d; --surface: #171e29; --ink: #e8edf4; --muted: #9eabbd; --line: #2a3442;
+    --accent: #7fb0ff; --accent-soft: #1b2b45; --mark: #ffbe3d;
+    --good: #6fd3a0; --good-soft: #15302a; --warn: #ffa77a; --warn-soft: #3a2219;
+    --mock-bg: #0b0e13; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 48px 80px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 52px; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.45rem, 3.4vw, 1.85rem); letter-spacing: -0.01em; }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500;
+  }
+  .ui {
+    font-weight: 600; white-space: nowrap;
+    background: var(--accent-soft); color: var(--accent);
+    padding: 1px 7px; border-radius: 5px;
+  }
+
+  header { display: grid; gap: 16px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 0.85rem; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+  }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+  .path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.95rem; margin-top: 4px; }
+  .path span:not(.arr) { background: var(--surface); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+  .path .arr { color: var(--muted); }
+
+  section { display: grid; gap: 20px; }
+  .section-head { display: grid; gap: 8px; }
+  .section-head p { color: var(--muted); }
+
+  /* Emails */
+  .emails { display: grid; gap: 12px; }
+  .email {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 14px 14px 18px;
+  }
+  .email .n {
+    flex: none; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-weight: 700; font-size: 0.9rem;
+  }
+  .email .addr { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 1rem; overflow-wrap: anywhere; }
+  .email .role { display: block; font-family: var(--font-body); font-size: 0.85rem; color: var(--muted); }
+  button.copy {
+    flex: none; cursor: pointer; font: inherit; font-size: 0.9rem; font-weight: 600;
+    color: #fff; background: var(--accent); border: 0; border-radius: 8px; padding: 9px 16px;
+    min-width: 84px;
+  }
+  :root[data-theme="dark"] button.copy { color: #10151d; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) button.copy { color: #10151d; } }
+  button.copy.done { background: var(--good); }
+
+  /* Steps */
+  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; counter-reset: step; }
+  ol.steps > li { counter-increment: step; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; }
+  ol.steps > li::before {
+    content: counter(step);
+    grid-row: 1 / span 3;
+    width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--ink); color: var(--bg);
+    font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+  }
+  .step-body { display: grid; gap: 12px; min-width: 0; }
+  .step-body ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+
+  .callout {
+    border-radius: 10px; padding: 14px 16px; font-size: 0.96rem;
+    background: var(--accent-soft); color: var(--ink); display: grid; gap: 4px;
+  }
+  .callout strong { color: var(--accent); }
+  .callout.warn { background: var(--warn-soft); }
+  .callout.warn strong { color: var(--warn); }
+
+  /* Illustrated UI mockups */
+  figure { margin: 4px 0 0; display: grid; gap: 8px; }
+  figcaption { font-size: 0.88rem; color: var(--muted); }
+  .mock {
+    background: var(--mock-bg); color: var(--mock-ink); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px; font-family: Roboto, Arial, sans-serif; font-size: 14px;
+    overflow: hidden;
+  }
+  .mock .hl { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 8px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mock .hl { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { outline-color: rgba(242, 165, 22, 0.45); } }
+  }
+  .m-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .m-title { font-size: 16px; }
+  .m-dots { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; line-height: 1; }
+  .m-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  .m-tool { border: 1px solid var(--mock-line); border-radius: 8px; padding: 6px 10px; color: var(--mock-blue); font-size: 13px; }
+  .m-menu {
+    margin-top: 12px; margin-left: auto; width: min(260px, 100%);
+    background: var(--mock-surface); border-radius: 8px; padding: 6px 0;
+    box-shadow: 0 4px 14px rgba(0,0,0,.4);
+  }
+  .m-menu div { padding: 9px 16px; }
+  .m-menu .hl { outline-offset: -3px; }
+  .m-settings { display: grid; gap: 2px; }
+  .m-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 12px; border-radius: 8px; }
+  .m-row span:last-child { color: var(--mock-muted); }
+  .m-dialog { max-width: 380px; margin: 0 auto; background: var(--mock-surface); border-radius: 10px; padding: 18px; display: grid; gap: 14px; }
+  .m-field { border: 1px solid var(--mock-muted); border-radius: 6px; padding: 10px 12px; color: var(--mock-ink); overflow-wrap: anywhere; }
+  .m-label { font-size: 12px; color: var(--mock-muted); margin-bottom: 4px; }
+  .m-select { display: flex; justify-content: space-between; }
+  .m-actions { display: flex; justify-content: flex-end; gap: 10px; }
+  .m-btn { padding: 8px 16px; border-radius: 18px; color: var(--mock-blue); }
+  .m-btn.primary { background: var(--mock-blue); color: #202124; font-weight: 600; }
+  .m-people-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .m-add { display: inline-flex; align-items: center; gap: 6px; color: var(--mock-blue); padding: 6px 10px; }
+  .m-person { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--mock-line); }
+  .m-person span:last-child { color: var(--mock-muted); flex: none; }
+
+  /* Roles */
+  .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .role-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 8px; align-content: start; }
+  .role-card p { font-size: 0.96rem; color: var(--muted); }
+  .role-card.pick { border: 2px solid var(--good); }
+  .role-card .badge { justify-self: start; font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--good-soft); color: var(--good); }
+  .role-card.no .badge { background: var(--warn-soft); color: var(--warn); }
+
+  .checklist { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .checklist li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .checklist li:last-child { border-bottom: 0; }
+  .checklist input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+  .checklist label { cursor: pointer; }
+
+  dl.trouble { margin: 0; display: grid; gap: 16px; }
+  dl.trouble dt { font-weight: 700; }
+  dl.trouble dd { margin: 2px 0 0; color: var(--muted); font-size: 0.96rem; }
+
+  footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; padding-block: 28px 56px; }
+    .wrap { gap: 44px; }
+    .roles { grid-template-columns: minmax(0, 1fr); }
+    ol.steps > li { grid-template-columns: minmax(0, 1fr); }
+    ol.steps > li::before { grid-row: auto; width: 34px; height: 34px; font-size: 1rem; }
+    .email { flex-wrap: wrap; }
+    .email .addr { flex-basis: calc(100% - 42px); }
+    button.copy { width: 100%; }
+  }
+  .m-wp { display: grid; grid-template-columns: 150px minmax(0,1fr); min-height: 200px; border-radius: 8px; overflow: hidden; background: #f0f0f1; color: #1d2327; }
+  .m-wp-side { background: #1d2327; color: #f0f0f1; padding: 8px 0; font-size: 13px; }
+  .m-wp-side div { padding: 7px 12px; }
+  .m-wp-side .on { background: #2271b1; color: #fff; }
+  .m-wp-side .sub { background: #2c3338; padding-left: 20px; color: #c3c4c7; }
+  .m-wp-side .sub.hl { color: #fff; }
+  .m-wp-main { padding: 14px; display: grid; gap: 10px; align-content: start; }
+  .m-wp-h { font-size: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .m-wp-btn { border: 1px solid #2271b1; color: #2271b1; border-radius: 3px; padding: 3px 8px; font-size: 13px; background: #f6f7f7; }
+  .m-wp-btn.primary { background: #2271b1; color: #fff; }
+  .m-wp-row { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 10px; align-items: center; font-size: 13px; }
+  .m-wp-in { background: #fff; border: 1px solid #8c8f94; border-radius: 4px; padding: 6px 8px; overflow-wrap: anywhere; }
+  .m-wp-sel { display: flex; justify-content: space-between; }
+  @media (max-width: 520px) { .m-wp { grid-template-columns: 1fr; } .m-wp-side { display: none; } .m-wp-row { grid-template-columns: 1fr; gap: 4px; } }
+  .m-wix { border-radius: 8px; background: #fff; color: #20303c; padding: 16px; display: grid; gap: 12px; }
+  .m-wix-h { font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .m-wix-btn { background: #111111; color: #fff; border-radius: 18px; padding: 6px 14px; font-size: 13px; font-weight: 600; }
+  .m-wix-in { border: 1px solid #b5b5b5; border-radius: 6px; padding: 8px 10px; font-size: 13px; overflow-wrap: anywhere; }
+  .m-wix-role { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border: 1px solid #dfe5eb; border-radius: 6px; font-size: 13px; }
+  .m-wix-role b { display: block; }
+  .m-wix-role small { color: #5a6b7a; }
+  .m-box { flex: none; width: 16px; height: 16px; border: 1.5px solid #8a99a6; border-radius: 3px; margin-top: 1px; display: grid; place-items: center; font-size: 11px; }
+  .m-box.on { background: #111111; border-color: #111111; color: #fff; }
+  .m-wix-side { display: grid; gap: 2px; font-size: 13px; }
+  .m-wix-side div { padding: 7px 10px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">Squarespace guide</span>
+    <h1>Give us access to your Squarespace domain</h1>
+    <p class="lede">This lets our team update your domain's DNS records, for example to point it at a new website or set up email. You stay the owner, billing stays with you, and you can remove us at any time.</p>
+    <div class="meta">
+      <span class="chip">About 3 minutes</span>
+      <span class="chip">Includes old Google Domains</span>
+      <span class="chip">No password sharing</span>
+    </div>
+    <div class="path" aria-label="Click path">
+      <span>Domains dashboard</span><span class="arr" aria-hidden="true">→</span>
+      <span>Your domain</span><span class="arr" aria-hidden="true">→</span>
+      <span>Permissions</span><span class="arr" aria-hidden="true">→</span>
+      <span>Invite domain manager</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="emails-title">
+    <div class="section-head">
+      <span class="eyebrow">You will need</span>
+      <h2 id="emails-title">The email to invite</h2>
+      <p>Invite this email as a <strong>Domain manager</strong> (or as an <strong>Administrator</strong> if your domain is part of a Squarespace website, see Step 3).</p>
+    </div>
+    <div class="emails">
+      <div class="email">
+        <span class="n">1</span>
+        <span class="addr">oz@travis.chat</span>
+        <button class="copy" type="button" data-email="oz@travis.chat">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="steps-title">
+    <div class="section-head">
+      <span class="eyebrow">Step by step</span>
+      <h2 id="steps-title">How to send the invite</h2>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <h3>Log in to your Squarespace domains</h3>
+        <div class="step-body">
+          <p>Go to <a href="https://account.squarespace.com/domains" target="_blank" rel="noopener">account.squarespace.com/domains</a> and log in with the account that owns the domain.</p>
+          <p><strong>Had Google Domains?</strong> Google moved those domains to Squarespace. Log in with <strong>Continue with Google</strong> using the same Google account you used for Google Domains.</p>
+        </div>
+      </li>
+
+      <li>
+        <h3>Click your domain</h3>
+        <div class="step-body">
+          <p>Your domains are listed on the <strong>Domains</strong> dashboard. Click the domain you want us to work on. This opens its settings, with <strong>DNS</strong>, <strong>Permissions</strong> and other options in the menu.</p>
+        </div>
+      </li>
+
+      <li>
+        <h3>Open <span class="ui">Permissions</span> and click <span class="ui">Invite domain manager</span></h3>
+        <div class="step-body">
+          <p>In the domain's menu, click <strong>Permissions</strong>, then click <strong>Invite domain manager</strong>.</p>
+          <figure>
+            <div class="mock" role="img" aria-label="Illustration of a Squarespace domain's Permissions panel with the Invite domain manager button highlighted.">
+              <div class="m-wix">
+                <div class="m-wix-h"><span>yourbusiness.com</span></div>
+                <div class="m-wix-side">
+                  <div>Overview</div><div>DNS</div><div>Email</div>
+                  <div class="hl" style="background:#f1f1f1;font-weight:600">Permissions</div>
+                  <div>Registration</div>
+                </div>
+                <div class="m-wix-role"><span style="flex:1">you@yourbusiness.com</span><small>Owner</small></div>
+                <div><span class="m-wix-btn hl">Invite domain manager</span></div>
+              </div>
+            </div>
+            <figcaption>Illustration. Your screen may look slightly different.</figcaption>
+          </figure>
+          <div class="callout">
+            <strong>Don't see Permissions, or see Permissions &amp; Ownership instead?</strong>
+            <span>Your domain is attached to a Squarespace website, so access is shared through the website instead. Open the website, go to <strong>Settings → Permissions &amp; Ownership</strong>, click <strong>Invite contributor</strong>, enter oz@travis.chat, choose <strong>Administrator</strong>, and click <strong>Invite</strong>. Then skip to Step 5.</span>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <h3>Enter our name and email, then send</h3>
+        <div class="step-body">
+          <p>Fill in the invite form and click <strong>Invite</strong> (or <strong>Send</strong>):</p>
+          <ul>
+            <li><strong>Name:</strong> Oz</li>
+            <li><strong>Email:</strong> oz@travis.chat</li>
+          </ul>
+          <figure>
+            <div class="mock" role="img" aria-label="Illustration of the Invite domain manager form with the name Oz and email oz@travis.chat, and the Invite button highlighted.">
+              <div class="m-wix">
+                <div class="m-wix-h"><span>Invite domain manager</span></div>
+                <div><div style="font-size:12px;color:#5a6b7a;margin-bottom:4px">Name</div><div class="m-wix-in">Oz</div></div>
+                <div><div style="font-size:12px;color:#5a6b7a;margin-bottom:4px">Email</div><div class="m-wix-in">oz@travis.chat</div></div>
+                <div style="display:flex;justify-content:flex-end"><span class="m-wix-btn hl">Invite</span></div>
+              </div>
+            </div>
+            <figcaption>Illustration of the invite form.</figcaption>
+          </figure>
+        </div>
+      </li>
+
+      <li>
+        <h3>Check that the invite was sent</h3>
+        <div class="step-body">
+          <p>oz@travis.chat now shows under <strong>Invites sent</strong>. It moves to the list of managers once we accept, usually the same day.</p>
+          <p>If we tell you the email did not arrive, go back to <strong>Permissions</strong>, find the invite under <strong>Invites sent</strong>, copy the <strong>invite link</strong>, and send it to us by text or email.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="roles-title">
+    <div class="section-head">
+      <span class="eyebrow">What this allows</span>
+      <h2 id="roles-title">What a domain manager can and cannot do</h2>
+    </div>
+    <div class="roles">
+      <div class="role-card pick">
+        <span class="badge">We can</span>
+        <h3>Manage DNS and settings</h3>
+        <p>Add, change and remove DNS records, connect the domain to a website, and set up email records like MX, SPF and DKIM.</p>
+      </div>
+      <div class="role-card no">
+        <span class="badge">We cannot</span>
+        <h3>Touch billing or ownership</h3>
+        <p>Payment details, auto renew, reactivating an expired domain and deleting the domain all stay with you, the owner.</p>
+      </div>
+      <div class="role-card">
+        <span class="badge" style="background:var(--accent-soft);color:var(--accent)">Good to know</span>
+        <h3>One domain at a time</h3>
+        <p>Permissions are set per domain. If you have several domains for us to manage, repeat Steps 2 to 4 for each one.</p>
+      </div>
+      <div class="role-card">
+        <span class="badge" style="background:var(--accent-soft);color:var(--accent)">You can always</span>
+        <h3>Remove us later</h3>
+        <p>Go to the domain's <strong>Permissions</strong>, click our name and choose <strong>Remove</strong>. We lose access right away.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="check-title">
+    <div class="section-head">
+      <span class="eyebrow">Before you close the tab</span>
+      <h2 id="check-title">Quick checklist</h2>
+    </div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c1"><label for="c1">Invite sent to oz@travis.chat</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">Sent as Domain manager, or as Administrator on the website if the domain is attached to one</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">Repeated for every domain we need</label></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="trouble-title">
+    <div class="section-head">
+      <span class="eyebrow">Troubleshooting</span>
+      <h2 id="trouble-title">If something looks different</h2>
+    </div>
+    <dl class="trouble">
+      <div>
+        <dt>I cannot find my domain</dt>
+        <dd>You may be in a different Squarespace account. If it came from Google Domains, log out and log back in with Continue with Google using that Google account.</dd>
+      </div>
+      <div>
+        <dt>There is no Invite domain manager button</dt>
+        <dd>You are probably a manager yourself, not the owner, or the domain is attached to a website. Ask the owner to send the invite, or use the website route in the blue box under Step 3.</dd>
+      </div>
+      <div>
+        <dt>The domain shows as expired</dt>
+        <dd>Only the owner can reactivate it. Renew it first, then send the invite, or DNS changes will not take effect.</dd>
+      </div>
+      <div>
+        <dt>My domain is not at Squarespace at all</dt>
+        <dd>Check our other guides, such as <a href="/godaddy-delegate-access" target="_top">GoDaddy delegate access</a>, or tell us where it is registered and we will send the right steps.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <footer>That's it. We get an email as soon as the invite is sent. Squarespace occasionally renames buttons, so if a label does not match exactly, look for the closest option.</footer>
+</div>
+
+<script>
+  document.querySelectorAll("button.copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var email = btn.getAttribute("data-email");
+      var finish = function (ok) {
+        btn.textContent = ok ? "Copied" : "Select it";
+        btn.classList.toggle("done", ok);
+        setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1600);
+      };
+      try {
+        navigator.clipboard.writeText(email).then(function () { finish(true); }, function () { finish(false); });
+      } catch (e) { finish(false); }
+    });
+  });
+  (function () {
+    var KEY = "squarespace-domain-checklist", saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+    document.querySelectorAll(".checklist input").forEach(function (box) {
+      if (saved[box.id]) box.checked = true;
+      box.addEventListener("change", function () {
+        saved[box.id] = box.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -163,6 +163,26 @@
       ],
       "minutes": 3,
       "updated": "2026-12-12"
+    },
+    {
+      "slug": "squarespace-domain-access",
+      "category": "domains",
+      "title": "Give us access to your Squarespace domain",
+      "description": "Invite us as a Domain manager on Squarespace (including old Google Domains) so we can update your DNS records.",
+      "tags": [
+        "squarespace",
+        "google domains",
+        "domain",
+        "dns",
+        "dns records",
+        "domain manager",
+        "permissions",
+        "mx",
+        "invite",
+        "access"
+      ],
+      "minutes": 3,
+      "updated": "2026-12-17"
     }
   ]
 }
