@@ -183,6 +183,26 @@
       ],
       "minutes": 3,
       "updated": "2026-12-17"
+    },
+    {
+      "slug": "namecheap-domain-access",
+      "category": "domains",
+      "title": "Share access to your Namecheap domain",
+      "description": "Use Namecheap's Share Access to let us edit your DNS records and nameservers, without giving up ownership.",
+      "tags": [
+        "namecheap",
+        "domain",
+        "dns",
+        "dns records",
+        "nameservers",
+        "share access",
+        "host records",
+        "advanced dns",
+        "manager",
+        "access"
+      ],
+      "minutes": 3,
+      "updated": "2026-12-17"
     }
   ]
 }
