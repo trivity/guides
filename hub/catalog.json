@@ -203,6 +203,26 @@
       ],
       "minutes": 3,
       "updated": "2026-12-17"
+    },
+    {
+      "slug": "cloudflare-access",
+      "category": "domains",
+      "title": "Invite us to your Cloudflare account",
+      "description": "Add our team as an Administrator member on Cloudflare so we can manage DNS, SSL and site settings.",
+      "tags": [
+        "cloudflare",
+        "dns",
+        "dns records",
+        "ssl",
+        "members",
+        "invite",
+        "administrator",
+        "domain dns",
+        "nameservers",
+        "access"
+      ],
+      "minutes": 3,
+      "updated": "2026-12-18"
     }
   ]
 }
